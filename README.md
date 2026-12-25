@@ -1,6 +1,18 @@
 # AI Profile
 
-Let the AI you use most build a 30-item capability profile from your real usage history: six domains, radar charts, and evidence plus improvement tips for every item.
+**How good are you with AI, really? Let the AI you use most tell you.**
+
+Many people use AI every day and feel they are good at it, yet find it hard to say where they are strong and where they fall short.
+
+Over the past few years I have worked deeply with the major AIs, including but not limited to Claude, ChatGPT, Grok, Gemini, Muse, DeepSeek, Qwen, MiniMax, GLM, Kimi and Seedance. This AI capability profile Skill comes out of that hands-on experience.
+
+It has your AI look through your past usage records and score you on 30 items, each with evidence and a tip for improving. You get a web report with radar charts that switches between English and Chinese in one click.
+
+It is a strict reviewer and won't flatter anyone. An item with no evidence is simply marked "No evidence". Your score may be lower than you expect, so be prepared.
+
+All the code is public. The report page makes no network requests, and no data is sent back.
+
+**About usage:** For heavy users, one run may use a fairly high number of tokens, though most should hit the cache. A subscription plan works best. If you pay by API or go through a third-party API relay, choose a cheaper model and make sure caching is on.
 
 Current version: **0.7.8**
 
@@ -114,7 +126,19 @@ The report is written in the language you normally use with your AI, with a tran
 
 # AI 能力画像
 
-让你最常用的 AI，根据你和它的真实使用记录，给你做一份 30 项的能力画像：六个领域、雷达图、每项的证据和改进建议。
+**你的 AI 用得到底怎么样？让你最常用的那个 AI 来告诉你。**
+
+很多人天天用 AI，也觉得自己用得不错，但很难说清楚好在哪、差在哪。
+
+这几年，我深度使用了几大主流 AI，包括但不限于 Claude、ChatGPT、Grok、Gemini、Muse、DeepSeek、Qwen、MiniMax、GLM、Kimi、Seedance 等。基于这些真实的实操经验，我做了这个 AI 能力画像 Skill。
+
+它会让你的 AI 查看你们以前的使用记录，从 30 个方面给你打分，每一项都有证据和改进建议，最后生成一份带雷达图的网页报告，支持中英文一键切换。
+
+它审查很严，不会讨好任何人，没有证据的项目就直接写“证据不足”。分数可能没你想的那么高，要有心理准备。
+
+代码全部公开，报告网页不联网，数据不会回传。
+
+**关于用量：** 重度用户测算一次，token 消耗可能较高，但大部分应该能命中缓存。最好用订阅套餐跑；用 API 付费或者走中转站的，建议选便宜的模型，并确认开了缓存。
 
 当前版本：**0.7.8**
 
