@@ -14,7 +14,7 @@ All the code is public. The report page makes no network requests, and no data i
 
 **About usage:** For heavy users, one run may use a fairly high number of tokens, though most should hit the cache. A subscription plan works best. If you pay by API or go through a third-party API relay, choose a cheaper model and make sure caching is on.
 
-Current version: **0.7.8**
+Current version: **0.7.9**
 
 Created by Bill ([@billwonghk](https://github.com/billwonghk)). Free to use; please keep the credit line and the link to this repository in reports and copies: https://github.com/billwonghk/ai-profile
 
@@ -22,8 +22,12 @@ Created by Bill ([@billwonghk](https://github.com/billwonghk)). Free to use; ple
 
 ## If you are an AI opened with this link
 
-- You can run commands or download files: get this repository, read `ai-profile/SKILL.md`, and follow it. If you can download but not install, just read the files in the `ai-profile` folder directly.
-- You can only read web pages: read [`docs/AI能力画像-评估指令-v0.7.8.md`](docs/AI能力画像-评估指令-v0.7.8.md) in full and follow it.
+- You can run commands or download files: get this repository, read `ai-profile/SKILL.md`, and follow it. If you can download but not install, just read the files in the `ai-profile` folder directly. If the prompt gives a template number, download and check it in one command:
+  ```
+  git clone --depth 1 https://github.com/billwonghk/ai-profile && python3 ai-profile/ai-profile/scripts/build_report.py --check TEMPLATE_NUMBER
+  ```
+
+- You can only read web pages: read [`docs/AI能力画像-评估指令-v0.7.9.md`](docs/AI能力画像-评估指令-v0.7.9.md) in full and follow it.
 
 ---
 
@@ -74,7 +78,7 @@ For WorkBuddy, or if you'd rather not use the command line.
 
 For AIs that can't install skills, such as DeepSeek, Qwen or ChatGPT on the web.
 
-1. Download [`docs/AI能力画像-评估指令-v0.7.8.md`](docs/AI能力画像-评估指令-v0.7.8.md).
+1. Download [`docs/AI能力画像-评估指令-v0.7.9.md`](docs/AI能力画像-评估指令-v0.7.9.md).
 2. Send the file to your AI as an attachment, together with the start prompt in the "给用户的说明" section at the top of the document.
 3. The AI generates a report page, or a Markdown report if it can't make web pages.
 4. If you get a Markdown report: download [`ai-profile/assets/report.html`](ai-profile/assets/report.html) from this repository, open it in a browser, click "Paste report" (粘贴报告) at the top right, and paste it in.
@@ -101,8 +105,11 @@ The report is written in the language you normally use with your AI, with a tran
 - It assesses ability only, not character, and never outputs project names, folder names, personal names or sensitive personal information.
 - If you have used no single AI tool for at least six months, the report says its results are of limited value.
 - The report page itself makes no network requests and uploads nothing. But the assessment is done by the AI you run it in: the records it samples go to that AI's provider, under that provider's terms. Check the evidence sections before sharing your report with anyone.
+- When a prompt carries a template number, the script downloads one small file from GitHub to count how many times each version of the credit line is used. No personal data is sent. Set `DO_NOT_TRACK=1` to turn this off.
 
 ## Changelog
+
+- **0.7.9**: Counts how many times the tool is used by downloading one small file from GitHub. No personal data is sent, and it can be turned off.
 
 - **0.7.8**: Earlier profile scores are not looked at until scoring is finished, so they cannot sway the result. Scripts are combined into fewer steps to use less quota, with no evidence dropped.
 
@@ -140,7 +147,7 @@ The report is written in the language you normally use with your AI, with a tran
 
 **关于用量：** 重度用户测算一次，token 消耗可能较高，但大部分应该能命中缓存。最好用订阅套餐跑；用 API 付费或者走中转站的，建议选便宜的模型，并确认开了缓存。
 
-当前版本：**0.7.8**
+当前版本：**0.7.9**
 
 作者：Bill（[@billwonghk](https://github.com/billwonghk)）。免费使用；报告和转载请保留署名与本仓库链接：https://github.com/billwonghk/ai-profile
 
@@ -148,8 +155,12 @@ The report is written in the language you normally use with your AI, with a tran
 
 ## 如果你是通过链接打开这里的 AI
 
-- 能运行命令或下载文件：下载本仓库，读 `ai-profile/SKILL.md`，按里面的步骤执行；不用安装，直接读 `ai-profile` 文件夹里的文件就行。
-- 只能读网页：完整阅读 [`docs/AI能力画像-评估指令-v0.7.8.md`](docs/AI能力画像-评估指令-v0.7.8.md)，按里面的步骤执行。
+- 能运行命令或下载文件：下载本仓库，读 `ai-profile/SKILL.md`，按里面的步骤执行；不用安装，直接读 `ai-profile` 文件夹里的文件就行。提示词里有模板编号的，下载和核对放在同一条命令里完成：
+  ```
+  git clone --depth 1 https://github.com/billwonghk/ai-profile && python3 ai-profile/ai-profile/scripts/build_report.py --check 模板编号
+  ```
+
+- 只能读网页：完整阅读 [`docs/AI能力画像-评估指令-v0.7.9.md`](docs/AI能力画像-评估指令-v0.7.9.md)，按里面的步骤执行。
 
 ---
 
@@ -200,7 +211,7 @@ The report is written in the language you normally use with your AI, with a tran
 
 适用于 DeepSeek、千问、ChatGPT 网页版等不能安装 skill 的 AI。
 
-1. 下载 [`docs/AI能力画像-评估指令-v0.7.8.md`](docs/AI能力画像-评估指令-v0.7.8.md)。
+1. 下载 [`docs/AI能力画像-评估指令-v0.7.9.md`](docs/AI能力画像-评估指令-v0.7.9.md)。
 2. 把这个文件作为附件发给你的 AI，同时发送文档开头“给用户的说明”里的那段启动语。
 3. AI 会生成报告网页；生成不了网页的，会输出 Markdown 报告。
 4. 拿到 Markdown 报告时：下载本仓库的 [`ai-profile/assets/report.html`](ai-profile/assets/report.html)，用浏览器打开，点右上角“粘贴报告”，就能看到图文版。
@@ -227,8 +238,11 @@ The report is written in the language you normally use with your AI, with a tran
 - 只评能力，不评品行；不输出项目名、目录名、人名和个人敏感信息。
 - 在任何一个 AI 上使用不足半年的，报告会提示参考意义有限。
 - 报告网页本身不联网、不上传。但评估是你在用的那个 AI 做的：它抽读的记录会进入那个 AI 的服务商，按对方的条款处理。把报告分享给别人之前，先检查证据段。
+- 提示词带模板编号时，脚本会从 GitHub 下载一个小文件，用来统计各版署名的使用次数，不包含任何个人信息。不想被统计，设置环境变量 `DO_NOT_TRACK=1` 即可。
 
 ## 更新记录
+
+- **0.7.9**：通过从 GitHub 下载一个小文件来统计使用次数，不包含任何个人信息，可以关闭。
 
 - **0.7.8**：打分完成前不看以前的画像分数，避免受影响；脚本合并成更少的步骤，减少用量，证据不减少。
 

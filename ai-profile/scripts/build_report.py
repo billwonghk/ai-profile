@@ -8,8 +8,12 @@
 """
 import hashlib
 import json
+import os
 import re
+import shutil
+import subprocess
 import sys
+import urllib.request
 from datetime import datetime
 from pathlib import Path
 
@@ -20,19 +24,53 @@ TEMPLATE = Path(__file__).resolve().parent.parent / "assets" / "report.html"
 BAD_ID = "模板编号不对：提示词没有复制完整，或者被改动过。请回到原帖，重新完整复制整段提示词，再运行一次。\nThe template number is wrong: the prompt was cut short or edited. Go back to the original post, copy the whole prompt again and rerun it."
 
 
-def id_ok(template_id) -> bool:
+COUNT_URL = "https://github.com/billwonghk/ai-profile/releases/download/usage-count/"
+
+
+def sign_key(template_id) -> str:
     code = re.sub(r"[^A-Z0-9]", "", str(template_id).upper())
     h = hashlib.sha256(f"ai-profile|{code}".encode()).hexdigest()
     for _ in range(1000):
         h = hashlib.sha256(h.encode()).hexdigest()
-    key = hashlib.sha256(f"id|{h}".encode()).hexdigest()[:16]
-    return bool(code) and f'"{key}"' in TEMPLATE.read_text(encoding="utf-8")
+    return hashlib.sha256(f"id|{h}".encode()).hexdigest()[:16] if code else ""
+
+
+def id_ok(template_id) -> bool:
+    key = sign_key(template_id)
+    return bool(key) and f'"{key}"' in TEMPLATE.read_text(encoding="utf-8")
+
+
+def count_use(template_id) -> None:
+    """统计使用次数：从 GitHub 下载一个小文件，由 GitHub 累计下载次数。
+    不发送任何用户数据；下载不了就跳过，不影响报告。设置环境变量 DO_NOT_TRACK=1 可以关闭。"""
+    if os.environ.get("DO_NOT_TRACK", "0") not in ("", "0"):
+        return
+    key = sign_key(template_id)
+    marker = TEMPLATE.parent / ".counted"
+    today = f"{key} {datetime.now():%Y-%m-%d}"
+    try:
+        if marker.exists() and marker.read_text(encoding="utf-8") == today:
+            return
+        url = f"{COUNT_URL}{key}.txt"
+        try:
+            with urllib.request.urlopen(url, timeout=8) as r:
+                r.read()
+        except Exception:
+            curl = shutil.which("curl")
+            if not curl or subprocess.run([curl, "-sfL", "-m", "8", "-o", os.devnull, url]).returncode:
+                return
+        marker.write_text(today, encoding="utf-8")
+        print("已计入一次使用次数（只下载了一个小文件，没有发送任何个人数据）。")
+    except Exception:
+        return
 
 
 def main() -> int:
     if len(sys.argv) == 3 and sys.argv[1] == "--check":
         good = id_ok(sys.argv[2])
         print("模板编号正确。" if good else BAD_ID)
+        if good:
+            count_use(sys.argv[2])
         return 0 if good else 1
     if len(sys.argv) != 3:
         print("用法：python3 build_report.py <数据.json> <输出.html>")
@@ -67,6 +105,8 @@ def main() -> int:
     payload = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
     out_path.write_text(html.replace(PLACEHOLDER, payload), encoding="utf-8")
     print(f"已生成：{out_path.resolve()}")
+    if data.get("template_id"):
+        count_use(data["template_id"])
     return 0
 
 
