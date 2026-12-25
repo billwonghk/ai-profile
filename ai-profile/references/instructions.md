@@ -1,4 +1,4 @@
-# AI 能力画像 · 评估规则（v0.7.2）
+# AI 能力画像 · 评估规则（v0.7.3）
 
 ## 给 AI 的指令（以下内容由 AI 执行）
 
@@ -135,11 +135,11 @@
 
 ### 七、第五步：输出
 
-按 SKILL.md 里“输出报告”一节执行。报告模板自带作者署名和 GitHub 链接（https://github.com/billwonghk/ai-profile），不要删除或修改。用户提示词里有“模板编号”的，原样抄进数据 JSON 的 `template_id` 字段；没有就不填。
+按 SKILL.md 里“输出报告”一节执行。报告模板自带作者署名和 GitHub 链接（https://github.com/billwonghk/ai-profile），不要删除或修改。用户提示词里有“模板编号”（Template number）的，原样抄进数据 JSON 的 `template_id` 字段；没有就不填。
 
 ### 八、输出语言
 
-使用用户平时和你交流的语言。
+正文使用用户平时和你交流的语言，并按 SKILL.md 里“双语正文”的要求附上翻译。
 
 ### 九、合并多份报告（仅在用户要求合并时执行）
 

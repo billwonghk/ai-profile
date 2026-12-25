@@ -14,7 +14,7 @@ PLACEHOLDER = "/*__DATA__*/null"
 
 
 TEMPLATE = Path(__file__).resolve().parent.parent / "assets" / "report.html"
-BAD_ID = "模板编号不对：提示词没有复制完整，或者被改动过。请回到原帖，重新完整复制整段提示词，再运行一次。"
+BAD_ID = "模板编号不对：提示词没有复制完整，或者被改动过。请回到原帖，重新完整复制整段提示词，再运行一次。\nThe template number is wrong: the prompt was cut short or edited. Go back to the original post, copy the whole prompt again and rerun it."
 
 
 def id_ok(template_id) -> bool:

@@ -1,4 +1,4 @@
-# AI 能力画像 · 评估指令 v0.7.2
+# AI 能力画像 · 评估指令 v0.7.3
 
 ## 给用户的说明（AI 可跳过本节）
 
@@ -28,7 +28,7 @@
 
 ## 给 AI 的指令（以下内容由 AI 执行）
 
-**先核对提示词是否完整：** 用户的提示词里提到了“模板编号”，但找不到编号的，立刻停下，告诉用户：“提示词没有复制完整，请回到原帖重新完整复制整段提示词，不要删改。”不要继续评估。
+**先核对提示词是否完整：** 用户的提示词里提到了“模板编号”（英文提示词里叫 Template number），但找不到编号的，立刻停下，告诉用户：“提示词没有复制完整，请回到原帖重新完整复制整段提示词，不要删改。”不要继续评估。
 
 你要根据你对这位用户的**真实了解**，为他/她生成一份能力画像。这份画像的价值完全取决于诚实程度：用户要的是一面镜子，不是一封表扬信，也不是一份免责声明。
 
@@ -174,13 +174,14 @@
 - **页面后半部分：** 证据基础、使用数据、局限说明。
 - **样式：** 卡片式布局，留白充足；一个主色用于图表，标签用颜色圆点加文字区分状态，正文不用彩色字；适配浅色和深色模式，手机上单栏可读。雷达图用内联 SVG，标签不能被截断，证据不足的项目不要画成 0 分。
 - **页面底部注明：** 这份评估由 AI 根据自己能看到的使用记录生成，不是标准化心理测评。
+- **中英文切换：** 右上角放一个切换按钮，点一下，界面文字和正文一起在中文和英文之间切换，切换时把 `<html lang>` 改成当前语言。正文的译文取自数据块的 `translation`。篇幅实在不够时，可以不做切换，只用用户的语言写。
 - **署名：** 在总评最上方和页脚各放一个 `<div class="ai-profile-sign" data-id="模板编号"></div>`，把用户提示词里的模板编号原样填进 `data-id`，没有编号就留空。再把本文档末尾“附：署名脚本”里的整段 `<script>` 原样放在 `</body>` 之前，一个字符都不要改。脚本会自动填好署名。
 
 **2. Markdown 原报告的格式。** 顺序：总评 → 最强的地方 → 最该补的五项 → 逐项评分（用表格）→ 证据基础 → 使用数据 → 局限说明。最后附一个 json 数据块，必须用 ```json 开头、``` 结尾，内容是一个完整、合法的 JSON 对象，字段如下（按实际情况填写，不要照抄示例文字）：
 
 ```json
 {
-  "version": "0.7.2",
+  "version": "0.7.3",
   "title": "AI 能力画像",
   "date": "评估日期，YYYY-MM-DD",
   "tool": "你这个 AI 工具的名称",
@@ -204,17 +205,33 @@
   "usage": [{"label": "对话数量", "value": "数据", "confidence": "高"}],
   "task_types": [{"source": "数据来源", "distribution": "编程开发 50%，文档写作 20%……"}],
   "limitations": ["局限说明，一条一句"],
+  "lang": "zh",
+  "translation": {
+    "lang": "en",
+    "title": "AI Profile",
+    "summary": ["总评的逐句对应翻译"],
+    "influence": "翻译",
+    "items": [{"no": 1, "support": "翻译", "counter": "翻译", "advice": "翻译"}],
+    "strengths": [{"no": 7, "reason": "翻译"}],
+    "priorities": [{"no": 9, "reason": "翻译"}],
+    "evidence_basis": {"sources": [{"name": "翻译", "where": "翻译", "status": "翻译"}], "range": "翻译", "sampling": "翻译", "coverage": "High / Medium / Low", "coverage_reason": "翻译"},
+    "usage": [{"label": "翻译", "value": "翻译", "confidence": "High"}],
+    "task_types": [{"source": "翻译", "distribution": "翻译"}],
+    "limitations": ["翻译"]
+  },
   "template_id": "用户提示词里的模板编号，原样抄入；提示词里没有编号就删掉这个字段"
 }
 ```
 
-数据块的要求：`items` 必须有 30 条，`no` 从 1 到 30；`score` 是 1–10 的整数，证据不足写 `null`；权重、平均分和领域分由页面计算，不用填。Markdown 原报告末尾、数据块之前，附上署名行：`AI 能力画像 v0.7.2 · 由 Bill（@billwonghk）制作 · https://github.com/billwonghk/ai-profile`；提示词里有模板编号的，在后面接上“ · 模板编号：”和编号。
+**双语正文：** 报告页右上角可以切换中文和英文，界面和 30 项的名称由模板翻译，正文由你翻译。正文用用户平时和你交流的语言写，`lang` 填这种语言的代码（中文 `zh`，英文 `en`）；再把正文完整翻译一遍放进 `translation`：正文是英文就译成中文，其他情况都译成英文。`items` 要翻译全部 30 条，`strengths`、`priorities` 按 `no` 对应，其余列表的顺序和条数与正文一致。只翻译，不增删内容，不改分数和证据等级。
+
+数据块的要求：`items` 必须有 30 条，`no` 从 1 到 30；`score` 是 1–10 的整数，证据不足写 `null`；权重、平均分和领域分由页面计算，不用填。Markdown 原报告末尾、数据块之前，附上署名行：`AI 能力画像 v0.7.3 · 由 Bill（@billwonghk）制作 · https://github.com/billwonghk/ai-profile`；提示词里有模板编号的，在后面接上“ · 模板编号：”和编号。
 
 **3. 不能生成网页时：** 直接输出第 2 条的 Markdown 原报告，并提醒用户：“把这份报告复制下来，用浏览器打开报告模板（ai-profile 仓库里的 ai-profile/assets/report.html），点‘粘贴报告’，就能看到图文报告。”
 
 ### 八、输出语言
 
-使用用户平时和你交流的语言。
+正文使用用户平时和你交流的语言，并按第七步“双语正文”的要求附上翻译。
 
 ### 九、合并多份报告（仅在用户要求合并时执行）
 
@@ -276,7 +293,7 @@ document.querySelectorAll(".ai-profile-sign").forEach(el => {
   const m = s.match(/^(.*?)\s*(https?:\/\/\S+)?$/);
   if (m[1]) add("b", m[1]).style.cssText = "background:#1f5fae;color:#fff;border-radius:8px;padding:3px 10px";
   if (m[2]) add("a", m[2], m[2]);
-  add("span", "由 Bill（@billwonghk）制作 ·"); add("a", "github.com/billwonghk/ai-profile", "https://github.com/billwonghk/ai-profile");
+  add("span", /^en/i.test(document.documentElement.lang) ? "Made by Bill (@billwonghk) ·" : "由 Bill（@billwonghk）制作 ·"); add("a", "github.com/billwonghk/ai-profile", "https://github.com/billwonghk/ai-profile");
 });
 </script>
 ```

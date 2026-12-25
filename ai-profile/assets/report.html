@@ -72,9 +72,13 @@ textarea{width:100%;min-height:180px;font:13px/1.5 ui-monospace,Menlo,Consolas,m
 .summary p:first-child{font-size:17px;font-weight:600;color:var(--ink)}
 .disclose{font-size:13px;color:var(--ink-2);border-left:3px solid var(--line);padding-left:12px;margin-top:12px;max-width:80ch}
 /* two lists */
+#report{display:flex;flex-direction:column;gap:20px}
+html:not([lang="zh-CN"]) .drow{grid-template-columns:10.5em 1fr 3em}
+@media (min-width:821px){html:not([lang="zh-CN"]) .itop{grid-template-columns:1fr 110px 3em 7.6em} html:not([lang="zh-CN"]) .itop .chip{justify-self:start}}
+.note{font-size:13px;color:var(--ink-2)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .rank{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:12px}
-.rank li{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:start}
+.rank summary{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:start}
 .rank .idx{width:24px;height:24px;border-radius:50%;background:var(--surface-2);border:1px solid var(--line);font-size:12px;display:flex;align-items:center;justify-content:center;color:var(--ink-2)}
 .rank .t{font-weight:600}
 .rank .why{display:block;font-size:13.5px;color:var(--ink-2);font-weight:400}
@@ -99,7 +103,7 @@ textarea{width:100%;min-height:180px;font:13px/1.5 ui-monospace,Menlo,Consolas,m
 .items{display:flex;flex-direction:column}
 .item{padding:14px 0;border-top:1px solid var(--line)}
 .item:first-child{border-top:none;padding-top:0}
-.itop{display:grid;grid-template-columns:1fr 110px 2.2em auto;gap:12px;align-items:center}
+.itop{display:grid;grid-template-columns:1fr 110px 3em auto;gap:12px;align-items:center}
 .iname{font-weight:600}
 .iname small{color:var(--ink-3);font-weight:400;margin-right:6px}
 .iscore{font-weight:700;text-align:right}
@@ -107,11 +111,15 @@ textarea{width:100%;min-height:180px;font:13px/1.5 ui-monospace,Menlo,Consolas,m
 .advice b{color:var(--accent);font-weight:600}
 .srcs{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .src{font-size:11.5px;color:var(--ink-3);border:1px solid var(--line);border-radius:6px;padding:0 6px}
-details{margin-top:6px;font-size:13.5px}
-summary{cursor:pointer;color:var(--ink-3);font-size:12.5px}
-summary:hover{color:var(--accent)}
-details p{margin:6px 0 0;color:var(--ink-2)}
-details p b{color:var(--ink);font-weight:600}
+summary{cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:6px}
+.tri{width:10px;height:10px;margin-left:6px;fill:var(--accent);transition:transform .15s}
+details[open]>summary .tri{transform:rotate(180deg)}
+.ev{margin-top:8px;padding:10px 12px;border-radius:10px;background:var(--surface-2);font-size:13.5px}
+.ev p{margin:0;color:var(--ink-2)} .ev p+p{margin-top:6px}
+.ev b{color:var(--ink);font-weight:600}
+.rank .ev{margin-left:34px}
 /* data */
 table{width:100%;border-collapse:collapse;font-size:14px}
 th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
@@ -136,7 +144,7 @@ svg text{fill:var(--ink-2);font-family:var(--font)}
 #tt{position:fixed;pointer-events:none;background:var(--ink);color:var(--surface);font-size:12.5px;padding:5px 9px;border-radius:6px;opacity:0;z-index:20;transition:opacity .1s}
 @media (max-width:820px){
   .hero,.two,.overview,.domain{grid-template-columns:1fr}
-  .itop{grid-template-columns:1fr 70px 2em}
+  .itop{grid-template-columns:1fr 70px 3em}
   .itop .chip{grid-column:1/-1;justify-self:start}
   .drow{grid-template-columns:6.5em 1fr 4em}
 }
@@ -146,23 +154,24 @@ svg text{fill:var(--ink-2);font-family:var(--font)}
 <body>
 <div class="wrap">
   <div class="toolbar">
-    <span class="brand">AI 能力画像 · 报告查看器 v0.7.2</span>
+    <span class="brand" data-t="AI 能力画像 · 报告查看器 v0.7.3">AI 能力画像 · 报告查看器 v0.7.3</span>
     <div class="btns">
-      <label class="filebtn" id="filelabel">上传报告文件<input type="file" id="file" accept=".md,.json,.txt,text/plain,application/json"></label>
-      <button type="button" id="pastebtn">粘贴报告</button>
-      <button type="button" id="samplebtn">查看示例</button>
-      <button type="button" class="primary" id="exportbtn">导出 Markdown</button>
+      <button type="button" id="langbtn" lang="en">English</button>
+      <label class="filebtn" id="filelabel"><span data-t="上传报告文件">上传报告文件</span><input type="file" id="file" accept=".md,.json,.txt,text/plain,application/json"></label>
+      <button type="button" id="pastebtn" data-t="粘贴报告">粘贴报告</button>
+      <button type="button" id="samplebtn" data-t="查看示例">查看示例</button>
+      <button type="button" class="primary" id="exportbtn" data-t="导出 Markdown">导出 Markdown</button>
     </div>
   </div>
   <div id="exportbox" class="card" style="display:none;flex-direction:column;gap:10px">
-    <label for="exportarea" class="muted" style="font-size:13px">Markdown 原报告（含末尾数据块）。如果下载没有开始，点“复制全文”，粘贴到任意文本编辑器另存为 .md 文件。</label>
+    <label for="exportarea" class="muted" style="font-size:13px" data-t="Markdown 原报告（含末尾数据块）。如果下载没有开始，点“复制全文”，粘贴到任意文本编辑器另存为 .md 文件。">Markdown 原报告（含末尾数据块）。如果下载没有开始，点“复制全文”，粘贴到任意文本编辑器另存为 .md 文件。</label>
     <textarea id="exportarea" readonly></textarea>
-    <div class="btns"><button type="button" class="primary" id="copybtn">复制全文</button><button type="button" id="closeexport">收起</button><span id="copymsg" class="muted" style="font-size:13px;align-self:center"></span></div>
+    <div class="btns"><button type="button" class="primary" id="copybtn" data-t="复制全文">复制全文</button><button type="button" id="closeexport" data-t="收起">收起</button><span id="copymsg" class="muted" style="font-size:13px;align-self:center"></span></div>
   </div>
   <div id="pastebox" class="card">
-    <label for="pastearea" class="muted" style="font-size:13px">把 AI 输出的完整报告（Markdown，末尾带 json 数据块）粘贴到这里。数据只在你的浏览器里处理，不会上传。</label>
-    <textarea id="pastearea" placeholder="粘贴报告全文……"></textarea>
-    <div><button type="button" class="primary" id="renderbtn">生成报告</button></div>
+    <label for="pastearea" class="muted" style="font-size:13px" data-t="把 AI 输出的完整报告（Markdown，末尾带 json 数据块）粘贴到这里。数据只在你的浏览器里处理，不会上传。">把 AI 输出的完整报告（Markdown，末尾带 json 数据块）粘贴到这里。数据只在你的浏览器里处理，不会上传。</label>
+    <textarea id="pastearea" data-tp="粘贴报告全文……" placeholder="粘贴报告全文……"></textarea>
+    <div><button type="button" class="primary" id="renderbtn" data-t="生成报告">生成报告</button></div>
   </div>
   <div id="msg" role="alert"></div>
   <div id="report"></div>
@@ -170,7 +179,7 @@ svg text{fill:var(--ink-2);font-family:var(--font)}
 <div id="tt" role="tooltip"></div>
 <script>
 const EMBEDDED = /*__DATA__*/null;
-const SAMPLE = {"version": "0.7.2", "longest_usage_months": 9, "title": "AI 能力画像（示例）", "date": "2026-11-20", "tool": "示例 AI", "timezone": "示例时区", "summary": ["这是一份示例报告，人物和数据都是虚构的。", "示例用户擅长把复杂任务拆成清楚的步骤，也会核查 AI 的输出。", "短板在于开了不少项目，部分停在半路。", "最值得先做的一件事：挑一个项目做到能给别人用。"], "influence": "示例：未发现“多鼓励我”这类设置（示例数据）。", "items": [{"no": 1, "score": 7, "grade": "A", "support": "示例证据：在多个月份的对话中反复出现相关行为（示例数据）。", "counter": "示例：也有几次相反的表现（示例数据）。", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。"}, {"no": 2, "score": 8, "grade": "A", "support": "示例证据：在多个月份的对话中反复出现相关行为（示例数据）。", "counter": "示例：也有几次相反的表现（示例数据）。", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。"}, {"no": 3, "score": 6, "grade": "B", "support": "示例证据：在多个月份的对话中反复出现相关行为（示例数据）。", "counter": "示例：也有几次相反的表现（示例数据）。", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。"}, {"no": 4, "score": 7, "grade": "A", "support": "示例证据：在多个月份的对话中反复出现相关行为（示例数据）。", "counter": "示例：也有几次相反的表现（示例数据）。", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。"}, {"no": 5, "score": 6, "grade": "A", "support": "示例证据：在多个月份的对话中反复出现相关行为（示例数据）。", "counter": "示例：也有几次相反的表现（示例数据）。", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。"}, {"no": 6, "score": 8, "grade": "B", "support": "示例证据：在多个月份的对话中反复出现相关行为（示例数据）。", "counter": "示例：也有几次相反的表现（示例数据）。", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。"}, {"no": 7, "score": 7, "grade": "A", "support": "示例证据：在多个月份的对话中反复出现相关行为（示例数据）。", "counter": "示例：也有几次相反的表现（示例数据）。", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。"}, {"no": 8, "score": 6, "grade": "A", "support": "示例证据：在多个月份的对话中反复出现相关行为（示例数据）。", "counter": "示例：也有几次相反的表现（示例数据）。", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。"}, {"no": 9, "score": 8, "grade": "B", "support": "示例证据：在多个月份的对话中反复出现相关行为（示例数据）。", "counter": "示例：也有几次相反的表现（示例数据）。", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。"}, {"no": 10, "score": 6, "grade": "A", "support": "示例证据：在多个月份的对话中反复出现相关行为（示例数据）。", "counter": "示例：也有几次相反的表现（示例数据）。", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。"}, {"no": 11, "score": 7, "grade": "A", "support": "示例证据：在多个月份的对话中反复出现相关行为（示例数据）。", "counter": "示例：也有几次相反的表现（示例数据）。", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。"}, {"no": 12, "score": 8, "grade": "B", "support": "示例证据：在多个月份的对话中反复出现相关行为（示例数据）。", "counter": "示例：也有几次相反的表现（示例数据）。", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。"}, {"no": 13, "score": 6, "grade": "A", "support": "示例证据：在多个月份的对话中反复出现相关行为（示例数据）。", "counter": "示例：也有几次相反的表现（示例数据）。", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。"}, {"no": 14, "score": 7, "grade": "A", "support": "示例证据：在多个月份的对话中反复出现相关行为（示例数据）。", "counter": "示例：也有几次相反的表现（示例数据）。", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。"}, {"no": 15, "score": 6, "grade": "B", "support": "示例证据：在多个月份的对话中反复出现相关行为（示例数据）。", "counter": "示例：也有几次相反的表现（示例数据）。", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。"}, {"no": 16, "score": 8, "grade": "A", "support": "示例证据：在多个月份的对话中反复出现相关行为（示例数据）。", "counter": "示例：也有几次相反的表现（示例数据）。", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。"}, {"no": 17, "score": 7, "grade": "A", "support": "示例证据：在多个月份的对话中反复出现相关行为（示例数据）。", "counter": "示例：也有几次相反的表现（示例数据）。", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。"}, {"no": 18, "score": 7, "grade": "B", "support": "示例证据：在多个月份的对话中反复出现相关行为（示例数据）。", "counter": "示例：也有几次相反的表现（示例数据）。", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。"}, {"no": 19, "score": 6, "grade": "A", "support": "示例证据：在多个月份的对话中反复出现相关行为（示例数据）。", "counter": "示例：也有几次相反的表现（示例数据）。", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。"}, {"no": 20, "score": null, "grade": "A", "support": "证据不足：记录里没有足够的相关内容（示例数据）。", "counter": "", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。", "weight": 0.5}, {"no": 21, "score": 8, "grade": "B", "support": "示例证据：在多个月份的对话中反复出现相关行为（示例数据）。", "counter": "示例：也有几次相反的表现（示例数据）。", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。"}, {"no": 22, "score": 7, "grade": "A", "support": "示例证据：在多个月份的对话中反复出现相关行为（示例数据）。", "counter": "示例：也有几次相反的表现（示例数据）。", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。"}, {"no": 23, "score": 7, "grade": "A", "support": "示例证据：在多个月份的对话中反复出现相关行为（示例数据）。", "counter": "示例：也有几次相反的表现（示例数据）。", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。"}, {"no": 24, "score": 6, "grade": "B", "support": "示例证据：在多个月份的对话中反复出现相关行为（示例数据）。", "counter": "示例：也有几次相反的表现（示例数据）。", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。"}, {"no": 25, "score": 5, "grade": "A", "support": "示例证据：在多个月份的对话中反复出现相关行为（示例数据）。", "counter": "示例：也有几次相反的表现（示例数据）。", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。"}, {"no": 26, "score": 7, "grade": "A", "support": "示例证据：在多个月份的对话中反复出现相关行为（示例数据）。", "counter": "示例：也有几次相反的表现（示例数据）。", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。"}, {"no": 27, "score": 6, "grade": "B", "support": "示例证据：在多个月份的对话中反复出现相关行为（示例数据）。", "counter": "示例：也有几次相反的表现（示例数据）。", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。"}, {"no": 28, "score": 6, "grade": "A", "support": "示例证据：在多个月份的对话中反复出现相关行为（示例数据）。", "counter": "示例：也有几次相反的表现（示例数据）。", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。"}, {"no": 29, "score": 6, "grade": "A", "support": "示例证据：在多个月份的对话中反复出现相关行为（示例数据）。", "counter": "示例：也有几次相反的表现（示例数据）。", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。"}, {"no": 30, "score": 7, "grade": "B", "support": "示例证据：在多个月份的对话中反复出现相关行为（示例数据）。", "counter": "示例：也有几次相反的表现（示例数据）。", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。"}], "strengths": [{"no": 2, "reason": "示例理由。"}, {"no": 6, "reason": "示例理由。"}, {"no": 8, "reason": "示例理由。"}, {"no": 12, "reason": "示例理由。"}, {"no": 16, "reason": "示例理由。"}, {"no": 21, "reason": "示例理由。"}], "priorities": [{"no": 9, "reason": "示例理由。"}, {"no": 20, "reason": "示例理由。", "need_evidence": true}, {"no": 25, "reason": "示例理由。"}, {"no": 13, "reason": "示例理由。"}, {"no": 15, "reason": "示例理由。"}], "evidence_basis": {"sources": [{"name": "示例：本机会话日志", "where": "本机", "grade": "A", "status": "示例：120 个会话"}], "range": "示例：2026-01 至 2026-11", "sampling": "示例：抽读 20 段", "coverage": "中", "coverage_reason": "示例说明"}, "usage": [{"label": "对话数量", "value": "示例：120 个", "confidence": "高"}], "limitations": ["这是示例数据，不代表任何真实用户。"]};
+const SAMPLE = {"version": "0.7.3", "longest_usage_months": 9, "title": "AI 能力画像（示例）", "date": "2026-11-20", "tool": "示例 AI", "timezone": "示例时区", "summary": ["这是一份示例报告，人物和数据都是虚构的。", "示例用户擅长把复杂任务拆成清楚的步骤，也会核查 AI 的输出。", "短板在于开了不少项目，部分停在半路。", "最值得先做的一件事：挑一个项目做到能给别人用。"], "influence": "示例：未发现“多鼓励我”这类设置（示例数据）。", "items": [{"no": 1, "score": 7, "grade": "A", "support": "示例证据：在多个月份的对话中反复出现相关行为（示例数据）。", "counter": "示例：也有几次相反的表现（示例数据）。", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。"}, {"no": 2, "score": 8, "grade": "A", "support": "示例证据：在多个月份的对话中反复出现相关行为（示例数据）。", "counter": "示例：也有几次相反的表现（示例数据）。", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。"}, {"no": 3, "score": 6, "grade": "B", "support": "示例证据：在多个月份的对话中反复出现相关行为（示例数据）。", "counter": "示例：也有几次相反的表现（示例数据）。", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。"}, {"no": 4, "score": 7, "grade": "A", "support": "示例证据：在多个月份的对话中反复出现相关行为（示例数据）。", "counter": "示例：也有几次相反的表现（示例数据）。", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。"}, {"no": 5, "score": 6, "grade": "A", "support": "示例证据：在多个月份的对话中反复出现相关行为（示例数据）。", "counter": "示例：也有几次相反的表现（示例数据）。", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。"}, {"no": 6, "score": 8, "grade": "B", "support": "示例证据：在多个月份的对话中反复出现相关行为（示例数据）。", "counter": "示例：也有几次相反的表现（示例数据）。", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。"}, {"no": 7, "score": 7, "grade": "A", "support": "示例证据：在多个月份的对话中反复出现相关行为（示例数据）。", "counter": "示例：也有几次相反的表现（示例数据）。", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。"}, {"no": 8, "score": 6, "grade": "A", "support": "示例证据：在多个月份的对话中反复出现相关行为（示例数据）。", "counter": "示例：也有几次相反的表现（示例数据）。", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。"}, {"no": 9, "score": 8, "grade": "B", "support": "示例证据：在多个月份的对话中反复出现相关行为（示例数据）。", "counter": "示例：也有几次相反的表现（示例数据）。", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。"}, {"no": 10, "score": 6, "grade": "A", "support": "示例证据：在多个月份的对话中反复出现相关行为（示例数据）。", "counter": "示例：也有几次相反的表现（示例数据）。", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。"}, {"no": 11, "score": 7, "grade": "A", "support": "示例证据：在多个月份的对话中反复出现相关行为（示例数据）。", "counter": "示例：也有几次相反的表现（示例数据）。", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。"}, {"no": 12, "score": 8, "grade": "B", "support": "示例证据：在多个月份的对话中反复出现相关行为（示例数据）。", "counter": "示例：也有几次相反的表现（示例数据）。", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。"}, {"no": 13, "score": 6, "grade": "A", "support": "示例证据：在多个月份的对话中反复出现相关行为（示例数据）。", "counter": "示例：也有几次相反的表现（示例数据）。", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。"}, {"no": 14, "score": 7, "grade": "A", "support": "示例证据：在多个月份的对话中反复出现相关行为（示例数据）。", "counter": "示例：也有几次相反的表现（示例数据）。", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。"}, {"no": 15, "score": 6, "grade": "B", "support": "示例证据：在多个月份的对话中反复出现相关行为（示例数据）。", "counter": "示例：也有几次相反的表现（示例数据）。", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。"}, {"no": 16, "score": 8, "grade": "A", "support": "示例证据：在多个月份的对话中反复出现相关行为（示例数据）。", "counter": "示例：也有几次相反的表现（示例数据）。", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。"}, {"no": 17, "score": 7, "grade": "A", "support": "示例证据：在多个月份的对话中反复出现相关行为（示例数据）。", "counter": "示例：也有几次相反的表现（示例数据）。", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。"}, {"no": 18, "score": 7, "grade": "B", "support": "示例证据：在多个月份的对话中反复出现相关行为（示例数据）。", "counter": "示例：也有几次相反的表现（示例数据）。", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。"}, {"no": 19, "score": 6, "grade": "A", "support": "示例证据：在多个月份的对话中反复出现相关行为（示例数据）。", "counter": "示例：也有几次相反的表现（示例数据）。", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。"}, {"no": 20, "score": null, "grade": "A", "support": "证据不足：记录里没有足够的相关内容（示例数据）。", "counter": "", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。", "weight": 0.5}, {"no": 21, "score": 8, "grade": "B", "support": "示例证据：在多个月份的对话中反复出现相关行为（示例数据）。", "counter": "示例：也有几次相反的表现（示例数据）。", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。"}, {"no": 22, "score": 7, "grade": "A", "support": "示例证据：在多个月份的对话中反复出现相关行为（示例数据）。", "counter": "示例：也有几次相反的表现（示例数据）。", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。"}, {"no": 23, "score": 7, "grade": "A", "support": "示例证据：在多个月份的对话中反复出现相关行为（示例数据）。", "counter": "示例：也有几次相反的表现（示例数据）。", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。"}, {"no": 24, "score": 6, "grade": "B", "support": "示例证据：在多个月份的对话中反复出现相关行为（示例数据）。", "counter": "示例：也有几次相反的表现（示例数据）。", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。"}, {"no": 25, "score": 5, "grade": "A", "support": "示例证据：在多个月份的对话中反复出现相关行为（示例数据）。", "counter": "示例：也有几次相反的表现（示例数据）。", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。"}, {"no": 26, "score": 7, "grade": "A", "support": "示例证据：在多个月份的对话中反复出现相关行为（示例数据）。", "counter": "示例：也有几次相反的表现（示例数据）。", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。"}, {"no": 27, "score": 6, "grade": "B", "support": "示例证据：在多个月份的对话中反复出现相关行为（示例数据）。", "counter": "示例：也有几次相反的表现（示例数据）。", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。"}, {"no": 28, "score": 6, "grade": "A", "support": "示例证据：在多个月份的对话中反复出现相关行为（示例数据）。", "counter": "示例：也有几次相反的表现（示例数据）。", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。"}, {"no": 29, "score": 6, "grade": "A", "support": "示例证据：在多个月份的对话中反复出现相关行为（示例数据）。", "counter": "示例：也有几次相反的表现（示例数据）。", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。"}, {"no": 30, "score": 7, "grade": "B", "support": "示例证据：在多个月份的对话中反复出现相关行为（示例数据）。", "counter": "示例：也有几次相反的表现（示例数据）。", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。"}], "strengths": [{"no": 2, "reason": "示例理由。"}, {"no": 6, "reason": "示例理由。"}, {"no": 8, "reason": "示例理由。"}, {"no": 12, "reason": "示例理由。"}, {"no": 16, "reason": "示例理由。"}, {"no": 21, "reason": "示例理由。"}], "priorities": [{"no": 9, "reason": "示例理由。"}, {"no": 20, "reason": "示例理由。", "need_evidence": true}, {"no": 25, "reason": "示例理由。"}, {"no": 13, "reason": "示例理由。"}, {"no": 15, "reason": "示例理由。"}], "evidence_basis": {"sources": [{"name": "示例：本机会话日志", "where": "本机", "grade": "A", "status": "示例：120 个会话"}], "range": "示例：2026-01 至 2026-11", "sampling": "示例：抽读 20 段", "coverage": "中", "coverage_reason": "示例说明"}, "usage": [{"label": "对话数量", "value": "示例：120 个", "confidence": "高"}], "limitations": ["这是示例数据，不代表任何真实用户。"], "lang": "zh", "translation": {"lang": "en", "title": "AI Profile (sample)", "tool": "Sample AI", "timezone": "Sample time zone", "summary": ["This is a sample report. The person and the data are made up.", "The sample user is good at breaking complex work into clear steps, and checks what the AI produces.", "The weak spot: many projects started, some stopped halfway.", "The one thing to do first: pick a project and finish it to the point where others can use it."], "influence": "Sample: no settings such as \"be more encouraging\" were found (sample data).", "items": [{"no": 1, "support": "Sample evidence: the behavior shows up again and again in conversations over several months (sample data).", "counter": "Sample: there were a few times it went the other way (sample data).", "advice": "Sample tip: turn how you do this into a fixed checklist and follow it every time."}, {"no": 2, "support": "Sample evidence: the behavior shows up again and again in conversations over several months (sample data).", "counter": "Sample: there were a few times it went the other way (sample data).", "advice": "Sample tip: turn how you do this into a fixed checklist and follow it every time."}, {"no": 3, "support": "Sample evidence: the behavior shows up again and again in conversations over several months (sample data).", "counter": "Sample: there were a few times it went the other way (sample data).", "advice": "Sample tip: turn how you do this into a fixed checklist and follow it every time."}, {"no": 4, "support": "Sample evidence: the behavior shows up again and again in conversations over several months (sample data).", "counter": "Sample: there were a few times it went the other way (sample data).", "advice": "Sample tip: turn how you do this into a fixed checklist and follow it every time."}, {"no": 5, "support": "Sample evidence: the behavior shows up again and again in conversations over several months (sample data).", "counter": "Sample: there were a few times it went the other way (sample data).", "advice": "Sample tip: turn how you do this into a fixed checklist and follow it every time."}, {"no": 6, "support": "Sample evidence: the behavior shows up again and again in conversations over several months (sample data).", "counter": "Sample: there were a few times it went the other way (sample data).", "advice": "Sample tip: turn how you do this into a fixed checklist and follow it every time."}, {"no": 7, "support": "Sample evidence: the behavior shows up again and again in conversations over several months (sample data).", "counter": "Sample: there were a few times it went the other way (sample data).", "advice": "Sample tip: turn how you do this into a fixed checklist and follow it every time."}, {"no": 8, "support": "Sample evidence: the behavior shows up again and again in conversations over several months (sample data).", "counter": "Sample: there were a few times it went the other way (sample data).", "advice": "Sample tip: turn how you do this into a fixed checklist and follow it every time."}, {"no": 9, "support": "Sample evidence: the behavior shows up again and again in conversations over several months (sample data).", "counter": "Sample: there were a few times it went the other way (sample data).", "advice": "Sample tip: turn how you do this into a fixed checklist and follow it every time."}, {"no": 10, "support": "Sample evidence: the behavior shows up again and again in conversations over several months (sample data).", "counter": "Sample: there were a few times it went the other way (sample data).", "advice": "Sample tip: turn how you do this into a fixed checklist and follow it every time."}, {"no": 11, "support": "Sample evidence: the behavior shows up again and again in conversations over several months (sample data).", "counter": "Sample: there were a few times it went the other way (sample data).", "advice": "Sample tip: turn how you do this into a fixed checklist and follow it every time."}, {"no": 12, "support": "Sample evidence: the behavior shows up again and again in conversations over several months (sample data).", "counter": "Sample: there were a few times it went the other way (sample data).", "advice": "Sample tip: turn how you do this into a fixed checklist and follow it every time."}, {"no": 13, "support": "Sample evidence: the behavior shows up again and again in conversations over several months (sample data).", "counter": "Sample: there were a few times it went the other way (sample data).", "advice": "Sample tip: turn how you do this into a fixed checklist and follow it every time."}, {"no": 14, "support": "Sample evidence: the behavior shows up again and again in conversations over several months (sample data).", "counter": "Sample: there were a few times it went the other way (sample data).", "advice": "Sample tip: turn how you do this into a fixed checklist and follow it every time."}, {"no": 15, "support": "Sample evidence: the behavior shows up again and again in conversations over several months (sample data).", "counter": "Sample: there were a few times it went the other way (sample data).", "advice": "Sample tip: turn how you do this into a fixed checklist and follow it every time."}, {"no": 16, "support": "Sample evidence: the behavior shows up again and again in conversations over several months (sample data).", "counter": "Sample: there were a few times it went the other way (sample data).", "advice": "Sample tip: turn how you do this into a fixed checklist and follow it every time."}, {"no": 17, "support": "Sample evidence: the behavior shows up again and again in conversations over several months (sample data).", "counter": "Sample: there were a few times it went the other way (sample data).", "advice": "Sample tip: turn how you do this into a fixed checklist and follow it every time."}, {"no": 18, "support": "Sample evidence: the behavior shows up again and again in conversations over several months (sample data).", "counter": "Sample: there were a few times it went the other way (sample data).", "advice": "Sample tip: turn how you do this into a fixed checklist and follow it every time."}, {"no": 19, "support": "Sample evidence: the behavior shows up again and again in conversations over several months (sample data).", "counter": "Sample: there were a few times it went the other way (sample data).", "advice": "Sample tip: turn how you do this into a fixed checklist and follow it every time."}, {"no": 20, "support": "Sample: no evidence found for this item (sample data).", "counter": "", "advice": "Sample tip: turn how you do this into a fixed checklist and follow it every time."}, {"no": 21, "support": "Sample evidence: the behavior shows up again and again in conversations over several months (sample data).", "counter": "Sample: there were a few times it went the other way (sample data).", "advice": "Sample tip: turn how you do this into a fixed checklist and follow it every time."}, {"no": 22, "support": "Sample evidence: the behavior shows up again and again in conversations over several months (sample data).", "counter": "Sample: there were a few times it went the other way (sample data).", "advice": "Sample tip: turn how you do this into a fixed checklist and follow it every time."}, {"no": 23, "support": "Sample evidence: the behavior shows up again and again in conversations over several months (sample data).", "counter": "Sample: there were a few times it went the other way (sample data).", "advice": "Sample tip: turn how you do this into a fixed checklist and follow it every time."}, {"no": 24, "support": "Sample evidence: the behavior shows up again and again in conversations over several months (sample data).", "counter": "Sample: there were a few times it went the other way (sample data).", "advice": "Sample tip: turn how you do this into a fixed checklist and follow it every time."}, {"no": 25, "support": "Sample evidence: the behavior shows up again and again in conversations over several months (sample data).", "counter": "Sample: there were a few times it went the other way (sample data).", "advice": "Sample tip: turn how you do this into a fixed checklist and follow it every time."}, {"no": 26, "support": "Sample evidence: the behavior shows up again and again in conversations over several months (sample data).", "counter": "Sample: there were a few times it went the other way (sample data).", "advice": "Sample tip: turn how you do this into a fixed checklist and follow it every time."}, {"no": 27, "support": "Sample evidence: the behavior shows up again and again in conversations over several months (sample data).", "counter": "Sample: there were a few times it went the other way (sample data).", "advice": "Sample tip: turn how you do this into a fixed checklist and follow it every time."}, {"no": 28, "support": "Sample evidence: the behavior shows up again and again in conversations over several months (sample data).", "counter": "Sample: there were a few times it went the other way (sample data).", "advice": "Sample tip: turn how you do this into a fixed checklist and follow it every time."}, {"no": 29, "support": "Sample evidence: the behavior shows up again and again in conversations over several months (sample data).", "counter": "Sample: there were a few times it went the other way (sample data).", "advice": "Sample tip: turn how you do this into a fixed checklist and follow it every time."}, {"no": 30, "support": "Sample evidence: the behavior shows up again and again in conversations over several months (sample data).", "counter": "Sample: there were a few times it went the other way (sample data).", "advice": "Sample tip: turn how you do this into a fixed checklist and follow it every time."}], "strengths": [{"no": 2, "reason": "Sample reason."}, {"no": 6, "reason": "Sample reason."}, {"no": 8, "reason": "Sample reason."}, {"no": 12, "reason": "Sample reason."}, {"no": 16, "reason": "Sample reason."}, {"no": 21, "reason": "Sample reason."}], "priorities": [{"no": 9, "reason": "Sample reason."}, {"no": 20, "reason": "Sample reason."}, {"no": 25, "reason": "Sample reason."}, {"no": 13, "reason": "Sample reason."}, {"no": 15, "reason": "Sample reason."}], "evidence_basis": {"sources": [{"name": "Sample: local session logs", "where": "Local", "status": "Sample: 120 sessions"}], "range": "Sample: 2026-01 to 2026-11", "sampling": "Sample: 20 excerpts read", "coverage": "Medium", "coverage_reason": "sample note"}, "usage": [{"label": "Conversations (sample)", "value": "120", "confidence": "High"}], "limitations": ["This is sample data and does not represent any real user."]}};
 
 const DOMAINS = ["认知与判断","学习与执行","AI 驾驭力","业务与价值","沟通与协作","自我管理"];
 /* v0.6: 28 items. [name, domainIndex, weight] */
@@ -183,6 +192,159 @@ const ITEMS = [
  ["受阻后的推进方式",5,1],["复盘与沉淀",5,1],["优先级管理",5,1],["使用节奏",5,1],["风险意识",5,1]
 ];
 const N_ITEMS = ITEMS.length;
+
+/* ---------- language ---------- */
+const EN = {
+ "AI 能力画像 · 报告查看器 v0.7.3": "AI Profile · Report viewer v0.7.3",
+ "粘贴报告": "Paste report",
+ "查看示例": "See a sample",
+ "导出 Markdown": "Export Markdown",
+ "Markdown 原报告（含末尾数据块）。如果下载没有开始，点“复制全文”，粘贴到任意文本编辑器另存为 .md 文件。": "The report in Markdown, with its data block at the end. If the download did not start, click \"Copy all\", paste into any text editor and save as a .md file.",
+ "复制全文": "Copy all",
+ "收起": "Close",
+ "把 AI 输出的完整报告（Markdown，末尾带 json 数据块）粘贴到这里。数据只在你的浏览器里处理，不会上传。": "Paste the full report from your AI here (Markdown with a json data block at the end). It is processed in your browser only and never uploaded.",
+ "生成报告": "Build report",
+ "上传报告文件": "Upload report",
+ "粘贴报告全文……": "Paste the full report…",
+ "认知与判断": "Cognition & judgment",
+ "学习与执行": "Learning & execution",
+ "AI 驾驭力": "AI mastery",
+ "业务与价值": "Business & value",
+ "沟通与协作": "Communication",
+ "自我管理": "Self-management",
+ "趋势判断": "Trend judgment",
+ "问题拆解": "Problem breakdown",
+ "跨领域联想": "Cross-domain links",
+ "批判性验证": "Critical checking",
+ "自我纠错": "Self-correction",
+ "学习速度": "Learning speed",
+ "投入强度": "Intensity of use",
+ "AI 使用资历": "AI tenure",
+ "动手构建": "Hands-on building",
+ "成型与收敛": "Completion & focus",
+ "工具广度": "Range of tools",
+ "指令表达": "Prompting",
+ "多工具编排": "Tool orchestration",
+ "质量把关": "Quality control",
+ "转化为真实产出": "Real output",
+ "领域知识表现": "Domain knowledge",
+ "需求洞察": "Insight into needs",
+ "产品与方案思维": "Product thinking",
+ "成本与收益意识": "Cost-benefit sense",
+ "价值与反馈": "Value & feedback",
+ "书面表达": "Writing",
+ "结构化说明": "Structured explanation",
+ "反馈质量": "Quality of feedback",
+ "对不同意见的态度": "Openness to dissent",
+ "多语言使用": "Multilingual use",
+ "受阻后的推进方式": "Working past blockers",
+ "复盘与沉淀": "Review & reuse",
+ "优先级管理": "Prioritization",
+ "使用节奏": "Rhythm of use",
+ "风险意识": "Risk awareness",
+ "不适用": "N/A",
+ "证据不足": "No evidence",
+ "突出": "Outstanding",
+ "强项": "Strong",
+ "中等": "Average",
+ "待补": "Needs work",
+ "明显缺失": "Clear gap",
+ "AI 能力画像": "AI Profile",
+ "由 Bill（@billwonghk）制作": "Made by Bill (@billwonghk)",
+ "证据等级": "Evidence grade",
+ "支持": "For",
+ "反面 / 边界": "Against / limits",
+ "说明": "Note",
+ "模板编号不对，报告没有生成。通常是提示词没有复制完整，或者被改动过。请回到原帖，重新完整复制整段提示词，再运行一次。": "The template number is wrong, so no report was built. The prompt was probably cut short or edited. Go back to the original post, copy the whole prompt again and rerun it.",
+ "点开看证据": "Click to see the evidence",
+ "先补证据": "Evidence first",
+ "低权重": "Low weight",
+ "这份报告没有附带正文翻译，这里只切换了界面，正文仍是原文。": "This report came without a translation of its text, so only the interface is switched. The text stays in the original language.",
+ "<b>使用时长不足半年：</b>在任何一个 AI 工具上的使用都不到 6 个月，这份评估的参考意义有限。": "<b>Less than six months of use:</b> no single AI tool has been used for six months, so this assessment is of limited value.",
+ "总评": "Summary",
+ "平均分": "Average",
+ "加权平均 / 10": "weighted / 10",
+ "影响评价的因素：": "What may have swayed this: ",
+ "突出 9–10": "Outstanding 9–10",
+ "强项 7–8": "Strong 7–8",
+ "中等 5–6": "Average 5–6",
+ "待补 3–4": "Needs work 3–4",
+ "明显缺失 1–2": "Clear gap 1–2",
+ "证据不足 / 不适用": "No evidence / N/A",
+ "最强的地方": "Top strengths",
+ "最该补的五项": "Five to improve first",
+ "按撬动力排序，不按分数高低": "Ranked by leverage, not by score",
+ "报告里没有给出。": "Not given in this report.",
+ "六个领域": "Six domains",
+ "六个领域平均分雷达图": "Radar chart of the six domain averages",
+ "领域分 = 已打分项的加权平均；少于 3 项打分时标“覆盖不足”": "Domain score = weighted average of its scored items; fewer than 3 scored items shows \"Low coverage\"",
+ "覆盖不足": "Low coverage",
+ "领域平均": "Average",
+ "已打分": "Scored",
+ " 雷达图": " radar chart",
+ "建议": "Tip",
+ "证据基础": "Evidence base",
+ "数据来源": "Source",
+ "位置": "Where",
+ "等级": "Grade",
+ "情况": "Status",
+ "时间范围": "Period",
+ "抽样阅读": "Sampling",
+ "覆盖程度": "Coverage",
+ "使用数据": "Usage data",
+ "项目": "Item",
+ "数据": "Value",
+ "把握": "Confidence",
+ "任务类型分布": "Types of task",
+ "来源": "Source",
+ "分布": "Distribution",
+ "合并来源": "Merged from",
+ "报告": "Report",
+ "覆盖范围": "Coverage",
+ "局限说明": "Limitations",
+ "这份评估由 AI 根据自己能看到的使用记录生成，不是标准化心理测评。": "This assessment was written by an AI from the usage records it could see. It is not a standardized psychological test.",
+ "评估日期": "Date",
+ "评估工具": "Assessed by",
+ "时区": "Time zone",
+ "单一工具最长使用（可见记录）": "Longest use of one tool (visible records)",
+ "数据块": "Data block",
+ "逐项评分": "Item scores",
+ "| 编号 | 领域 | 项目 | 分数 | 支持证据 | 反面 / 边界 | 建议 |": "| No. | Domain | Item | Score | Evidence for | Against / limits | Tip |",
+ "已发起下载": "Download started",
+ "下载没有完成，可以点“复制全文”。": "The download did not finish. Click \"Copy all\" instead.",
+ "如果下载没有开始，请点“复制全文”。": "If the download did not start, click \"Copy all\".",
+ "当前环境不支持直接下载，请点“复制全文”。": "Direct download is not supported here. Click \"Copy all\" instead.",
+ "已复制": "Copied",
+ "请按 Ctrl/Cmd + C 复制已选中的内容": "Press Ctrl/Cmd + C to copy the selected text",
+ "没有在报告里找到数据块。请确认 AI 按评估指令第七步，在报告末尾输出了 ```json 开头的数据块，并且复制完整。": "No data block found in the report. Make sure your AI ended the report with a block starting with ```json, and that you copied all of it.",
+ "文件读取失败，请换成粘贴的方式。": "The file could not be read. Please paste the report instead.",
+ "这是示例数据，用来展示报告的样子。上传或粘贴你自己的报告，就会替换成你的结果。": "This is sample data that shows what a report looks like. Upload or paste your own report to replace it.",
+ "这是示例数据，用来展示报告的样子。点右上角“上传报告文件”或“粘贴报告”，换成你自己的结果。": "This is sample data that shows what a report looks like. Use \"Upload report\" or \"Paste report\" at the top right to see your own."
+};
+let LANG = "zh", CURRENT = null, OPTS = {};
+const T = s => LANG === "zh" ? s : (EN[s] ?? s); /* any language other than zh uses the English interface */
+const baseLang = d => d.lang || (/[\u4e00-\u9fff]/.test(JSON.stringify(d.summary || "")) ? "zh" : "en");
+const hasTranslation = d => !!(d.translation && typeof d.translation === "object" && (d.translation.summary || d.translation.items));
+const otherLang = d => (hasTranslation(d) && d.translation.lang) || (baseLang(d) === "zh" ? "en" : "zh");
+function localize(d){ /* overlay the translated text; scores and structure stay those of the report */
+  if (LANG === baseLang(d) || !hasTranslation(d)) return d;
+  const tr = d.translation, out = {...d}, keep = (a, b) => { const o = {...a}; for (const k in b || {}) if (typeof b[k] === "string" && b[k]) o[k] = b[k]; return o; };
+  for (const k of ["title","tool","timezone","influence"]) if (typeof tr[k] === "string" && tr[k]) out[k] = tr[k];
+  for (const k of ["summary","limitations"]) if (Array.isArray(tr[k]) && tr[k].length) out[k] = tr[k];
+  for (const k of ["items","strengths","priorities"]) if (Array.isArray(d[k]) && Array.isArray(tr[k])) out[k] = d[k].map(x => ({...keep(x, tr[k].find(y => Number(y.no) === Number(x.no))), no: x.no, grade: x.grade}));
+  for (const k of ["usage","task_types","merged_from"]) if (Array.isArray(d[k]) && Array.isArray(tr[k])) out[k] = d[k].map((x, i) => keep(x, tr[k][i]));
+  if (d.evidence_basis && tr.evidence_basis){ out.evidence_basis = keep(d.evidence_basis, tr.evidence_basis);
+    if (Array.isArray(d.evidence_basis.sources) && Array.isArray(tr.evidence_basis.sources)) out.evidence_basis.sources = d.evidence_basis.sources.map((x, i) => keep(x, tr.evidence_basis.sources[i])); }
+  return out;
+}
+function applyUI(raw){
+  document.documentElement.lang = LANG === "zh" ? "zh-CN" : LANG;
+  document.title = T("AI 能力画像");
+  document.querySelectorAll("[data-t]").forEach(el => { el.textContent = T(el.dataset.t); });
+  document.querySelectorAll("[data-tp]").forEach(el => { el.placeholder = T(el.dataset.tp); });
+  const to = LANG === baseLang(raw) ? otherLang(raw) : baseLang(raw), b = document.getElementById("langbtn");
+  b.dataset.to = to; b.lang = to; b.textContent = {zh:"中文", en:"English"}[to] || to.toUpperCase();
+}
 
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const f1 = n => (Math.round(n*10)/10).toFixed(1);
@@ -224,22 +386,22 @@ function signFor(id){ /* "" = no number, null = number not recognised */
   return new TextDecoder().decode(new Uint8Array(b)).trim();
 }
 const REPO = "https://github.com/billwonghk/ai-profile";
-const creditText = d => `AI 能力画像 v0.7.2 · 由 Bill（@billwonghk）制作 · ${REPO}` + (signFor(d.template_id) ? ` · ${signFor(d.template_id)}` : "");
+const creditText = d => `${T("AI 能力画像")} v0.7.3 · ${T("由 Bill（@billwonghk）制作")} · ${REPO}` + (signFor(d.template_id) ? ` · ${signFor(d.template_id)}` : "");
 const signHTML = d => {
   const m = (signFor(d.template_id) || "").match(/^(.*?)\s*(https?:\/\/\S+)?$/);
   const link = u => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(u.replace(/^https:\/\/(www\.)?/, ""))}</a>`;
-  return `<div class="sign">${m[1] ? `<span class="who">${esc(m[1])}</span>` : ""}${m[2] ? link(m[2]) : ""}<span>由 Bill（@billwonghk）制作 · ${link(REPO)}</span></div>`;
+  return `<div class="sign">${m[1] ? `<span class="who">${esc(m[1])}</span>` : ""}${m[2] ? link(m[2]) : ""}<span>${T("由 Bill（@billwonghk）制作")} · ${link(REPO)}</span></div>`;
 };
 
 function label(item){
-  if (item.status === "na") return ["不适用","c-none"];
-  if (!isNum(item.score)) return ["证据不足","c-none"];
+  if (item.status === "na") return [T("不适用"),"c-none"];
+  if (!isNum(item.score)) return [T("证据不足"),"c-none"];
   const s = item.score;
-  if (s >= 9) return ["突出","c-top"];
-  if (s >= 7) return ["强项","c-good"];
-  if (s >= 5) return ["中等","c-mid"];
-  if (s >= 3) return ["待补","c-low"];
-  return ["明显缺失","c-bad"];
+  if (s >= 9) return [T("突出"),"c-top"];
+  if (s >= 7) return [T("强项"),"c-good"];
+  if (s >= 5) return [T("中等"),"c-mid"];
+  if (s >= 3) return [T("待补"),"c-low"];
+  return [T("明显缺失"),"c-bad"];
 }
 
 function extractJSON(text){
@@ -262,7 +424,7 @@ function normalize(d){
     const score = isNum(src.score) ? Math.max(0, Math.min(10, src.score)) : null;
     const def = ITEMS[i-1];
     items.push({
-      no:i, di: def[1], domain: DOMAINS[def[1]], name: def[0], weight: isNum(src.weight) ? src.weight : def[2],
+      no:i, di: def[1], domain: T(DOMAINS[def[1]]), name: T(def[0]), weight: isNum(src.weight) ? src.weight : def[2],
       score, status: src.status === "na" ? "na" : (score === null ? "insufficient" : "scored"),
       grade: src.grade || "", support: src.support || "", counter: src.counter || "", advice: src.advice || "",
       sources: src.sources && typeof src.sources === "object" ? src.sources : null, note: src.note || ""
@@ -279,7 +441,7 @@ function untip(){ tt.style.opacity = 0; }
 
 /* ---------- radar ---------- */
 function radar(labels, values, size, aria){
-  const n = labels.length, pad = 76, r = size/2 - pad, cx = size/2, cy = size/2;
+  const n = labels.length, pad = LANG === "zh" ? 76 : size > 320 ? 98 : 80, r = size/2 - pad, cx = size/2, cy = size/2;
   const ang = i => -Math.PI/2 + i*2*Math.PI/n;
   const pt = (i, v) => [cx + Math.cos(ang(i))*r*v/10, cy + Math.sin(ang(i))*r*v/10];
   let h = "";
@@ -293,7 +455,8 @@ function radar(labels, values, size, aria){
     const [lx,ly] = pt(i, 12.6); const c = Math.cos(ang(i));
     const anchor = Math.abs(c) < .25 ? "middle" : (c > 0 ? "start" : "end");
     const v = values[i]; const vs = isNum(v) ? f1(v).replace(/\.0$/,"") : "—";
-    const lines = lab.length > 6 ? [lab.slice(0, Math.ceil(lab.length/2)), lab.slice(Math.ceil(lab.length/2))] : [lab];
+    const words = lab.replace("Self-", "Self- ").split(" "), half = Math.ceil(words.length/2);
+    const lines = LANG !== "zh" ? (lab.length <= 9 ? [lab] : words.length > 1 ? [words.slice(0, half).join(" "), words.slice(half).join(" ")] : [lab, ""]) : lab.length > 6 ? [lab.slice(0, Math.ceil(lab.length/2)), lab.slice(Math.ceil(lab.length/2))] : [lab];
     const y0 = ly - (lines.length - 1) * 8 + 4;
     h += `<text x="${lx.toFixed(1)}" y="${y0.toFixed(1)}" text-anchor="${anchor}" font-size="12.5">` +
       lines.map((t,j)=>`<tspan x="${lx.toFixed(1)}" dy="${j?15:0}">${esc(t)}${j===lines.length-1?` <tspan style="font-weight:700;fill:var(--ink)">${vs}</tspan>`:""}</tspan>`).join("") + `</text>`;
@@ -317,81 +480,89 @@ function wireRadars(root){
   });
 }
 
+/* ---------- evidence (opens under a score) ---------- */
+const TRI = `<svg class="tri" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 2.5h8L5 8z"/></svg>`;
+const evidence = it => { const row = (k, v) => v ? `<p><b>${T(k)}${LANG === "zh" ? "：" : ": "}</b>${esc(v)}</p>` : "";
+  return `<div class="ev">${row("证据等级", it.grade)}${row("支持", it.support)}${row("反面 / 边界", it.counter)}${row("说明", it.note)}</div>`; };
+
 /* ---------- render ---------- */
 function render(raw, opts = {}){
   if (signFor(raw.template_id) === null){
     document.getElementById("report").innerHTML = "";
-    fail("模板编号不对，报告没有生成。通常是提示词没有复制完整，或者被改动过。请回到原帖，重新完整复制整段提示词，再运行一次。");
+    LANG = baseLang(raw); fail(T("模板编号不对，报告没有生成。通常是提示词没有复制完整，或者被改动过。请回到原帖，重新完整复制整段提示词，再运行一次。"));
     return;
   }
-  CURRENT = raw;
-  const d = normalize(raw);
+  if (CURRENT !== raw){ CURRENT = raw; LANG = baseLang(raw); }
+  OPTS = opts; applyUI(raw);
+  const d = normalize(localize(raw));
   const items = d.items;
   const scored = items.filter(x => isNum(x.score));
   const wavg = arr => { const w = arr.reduce((a,b)=>a+b.weight,0); return w ? arr.reduce((a,b)=>a+b.score*b.weight,0)/w : null; };
   const avg = scored.length ? wavg(scored) : null;
-  const dstats = DOMAINS.map((name, di) => {
+  const dstats = DOMAINS.map(T).map((name, di) => {
     const its = items.filter(x => x.di === di); const sc = its.filter(x => isNum(x.score));
     return {name, its, total: its.length, n: sc.length, avg: sc.length >= 3 ? wavg(sc) : null};
   });
   const months = isNum(d.longest_usage_months) ? d.longest_usage_months : null;
-  const meta = [d.date && `评估日期 ${d.date}`, d.tool && `评估工具 ${d.tool}`, d.timezone && `时区 ${d.timezone}`, months !== null && `单一工具最长使用 ${months} 个月（可见记录）`, `已打分 ${scored.length} / ${N_ITEMS} 项`, d.merged_from && d.merged_from.length && `合并自 ${d.merged_from.length} 份报告`].filter(Boolean);
+  const zh = LANG === "zh";
+  const meta = (zh ? [d.date && `评估日期 ${d.date}`, d.tool && `评估工具 ${d.tool}`, d.timezone && `时区 ${d.timezone}`, months !== null && `单一工具最长使用 ${months} 个月（可见记录）`, `已打分 ${scored.length} / ${N_ITEMS} 项`, d.merged_from && d.merged_from.length && `合并自 ${d.merged_from.length} 份报告`]
+    : [d.date && `Date ${d.date}`, d.tool && `Assessed by ${d.tool}`, d.timezone && `Time zone ${d.timezone}`, months !== null && `Longest use of one tool: ${months} months (visible records)`, `${scored.length} of ${N_ITEMS} items scored`, d.merged_from && d.merged_from.length && `Merged from ${d.merged_from.length} reports`]).filter(Boolean);
   const C = 2*Math.PI*80, frac = avg ? avg/10 : 0;
 
   const byNo = no => items[no-1];
   const strengths = (Array.isArray(d.strengths) && d.strengths.length ? d.strengths : [...scored].sort((a,b)=>b.score-a.score).slice(0,5).map(x=>({no:x.no, reason:x.support})))
-    .map((s,i) => { const it = byNo(Number(s.no)); return it ? `<li><span class="idx">${i+1}</span><span><span class="t">${esc(it.name)}</span><span class="why">${esc(s.reason || "")}</span></span><span class="sc num">${isNum(it.score)?it.score:"—"}</span></li>` : ""; }).join("");
+    .map((s,i) => { const it = byNo(Number(s.no)); return it ? `<li><details><summary title="${T("点开看证据")}"><span class="idx">${i+1}</span><span><span class="t">${esc(it.name)}</span><span class="why">${esc(s.reason || "")}</span></span><span class="sc num">${isNum(it.score)?it.score:"—"}${TRI}</span></summary>${evidence(it)}</details></li>` : ""; }).join("");
   const prios = (Array.isArray(d.priorities) ? d.priorities : []).map((p,i) => { const it = byNo(Number(p.no)); if (!it) return ""; const [lb] = label(it);
-    return `<li><span class="idx">${i+1}</span><span><span class="t">${esc(it.name)}</span>${p.need_evidence?` <span class="chip c-none">先补证据</span>`:""}<span class="why">${esc(p.reason || "")}</span></span><span class="sc num">${isNum(it.score)?it.score:lb}</span></li>`; }).join("");
+    return `<li><details><summary title="${T("点开看证据")}"><span class="idx">${i+1}</span><span><span class="t">${esc(it.name)}</span>${p.need_evidence?` <span class="chip c-none">${T("先补证据")}</span>`:""}<span class="why">${esc(p.reason || "")}</span></span><span class="sc num">${isNum(it.score)?it.score:lb}${TRI}</span></summary>${evidence(it)}</details></li>`; }).join("");
 
   const summary = (Array.isArray(d.summary) ? d.summary : [d.summary]).filter(Boolean).map(s => `<p>${esc(s)}</p>`).join("");
 
   let html = "";
-  if (opts.banner) html += `<div class="banner">${opts.banner}</div>`;
-  if (months !== null && months < 6) html += `<div class="banner" style="border-color:var(--s-low)"><b>使用时长不足半年：</b>在任何一个 AI 工具上的使用都不到 6 个月，这份评估的参考意义有限。</div>`;
-  html += `<section class="card hero" aria-label="总评">${signHTML(d)}
-    <div class="ring" aria-label="平均分 ${avg?f1(avg):"—"}"><svg viewBox="0 0 180 180"><circle class="track" cx="90" cy="90" r="80" stroke-width="12"/><circle class="val" cx="90" cy="90" r="80" stroke-width="12" stroke-dasharray="${(C*frac).toFixed(1)} ${C.toFixed(1)}"/></svg>
-      <div class="center"><span class="big num">${avg?f1(avg):"—"}</span><span class="of">加权平均 / 10</span></div></div>
-    <div><h1>${esc(d.title || "AI 能力画像")}</h1><div class="meta">${meta.map(m=>`<span class="pill">${esc(m)}</span>`).join("")}</div>
+  if (opts.banner) html += `<div class="banner">${T(opts.banner)}</div>`;
+  if (LANG !== baseLang(raw) && !hasTranslation(raw)) html += `<div class="note">${T("这份报告没有附带正文翻译，这里只切换了界面，正文仍是原文。")}</div>`;
+  if (months !== null && months < 6) html += `<div class="banner" style="border-color:var(--s-low)">${T("<b>使用时长不足半年：</b>在任何一个 AI 工具上的使用都不到 6 个月，这份评估的参考意义有限。")}</div>`;
+  html += `<section class="card hero" aria-label="${T("总评")}">${signHTML(d)}
+    <div class="ring" aria-label="${T("平均分")} ${avg?f1(avg):"—"}"><svg viewBox="0 0 180 180"><circle class="track" cx="90" cy="90" r="80" stroke-width="12"/><circle class="val" cx="90" cy="90" r="80" stroke-width="12" stroke-dasharray="${(C*frac).toFixed(1)} ${C.toFixed(1)}"/></svg>
+      <div class="center"><span class="big num">${avg?f1(avg):"—"}</span><span class="of">${T("加权平均 / 10")}</span></div></div>
+    <div><h1>${esc(d.title || T("AI 能力画像"))}</h1><div class="meta">${meta.map(m=>`<span class="pill">${esc(m)}</span>`).join("")}</div>
       <div class="summary">${summary}</div>
-      ${d.influence ? `<div class="disclose"><b>影响评价的因素：</b>${esc(d.influence)}</div>` : ""}
-      <div class="legend"><span class="chip c-top">突出 9–10</span><span class="chip c-good">强项 7–8</span><span class="chip c-mid">中等 5–6</span><span class="chip c-low">待补 3–4</span><span class="chip c-bad">明显缺失 1–2</span><span class="chip c-none">证据不足 / 不适用</span></div>
+      ${d.influence ? `<div class="disclose"><b>${T("影响评价的因素：")}</b>${esc(d.influence)}</div>` : ""}
+      <div class="legend"><span class="chip c-top">${T("突出 9–10")}</span><span class="chip c-good">${T("强项 7–8")}</span><span class="chip c-mid">${T("中等 5–6")}</span><span class="chip c-low">${T("待补 3–4")}</span><span class="chip c-bad">${T("明显缺失 1–2")}</span><span class="chip c-none">${T("证据不足 / 不适用")}</span></div>
     </div></section>`;
 
-  html += `<div class="two"><section class="card"><h2>最强的地方</h2><ol class="rank">${strengths}</ol></section>
-    <section class="card"><h2>最该补的五项</h2><p class="muted" style="margin:4px 0 0;font-size:13px">按撬动力排序，不按分数高低</p><ol class="rank">${prios || `<li class="muted">报告里没有给出。</li>`}</ol></section></div>`;
+  html += `<div class="two"><section class="card"><h2>${T("最强的地方")}</h2><ol class="rank">${strengths}</ol></section>
+    <section class="card"><h2>${T("最该补的五项")}</h2><p class="muted" style="margin:4px 0 0;font-size:13px">${T("按撬动力排序，不按分数高低")}</p><ol class="rank">${prios || `<li class="muted">${T("报告里没有给出。")}</li>`}</ol></section></div>`;
 
-  html += `<section class="card overview" aria-label="六个领域"><div>${radar(DOMAINS, dstats.map(s=>s.avg), 360, "六个领域平均分雷达图")}</div>
-    <div><h2>六个领域</h2><p class="muted" style="margin:4px 0 14px;font-size:13px">领域分 = 已打分项的加权平均；少于 3 项打分时标“覆盖不足”</p>
-    <div class="dbars">${dstats.map((s,i)=>`<div class="drow"><a href="#d${i+1}">${esc(s.name)}</a><div class="bar"><i style="width:${s.avg?s.avg*10:0}%"></i></div><span class="num" style="text-align:right">${s.avg?f1(s.avg):"覆盖不足"}</span></div>`).join("")}</div></div></section>`;
+  html += `<section class="card overview" aria-label="${T("六个领域")}"><div>${radar(DOMAINS.map(T), dstats.map(s=>s.avg), 360, T("六个领域平均分雷达图"))}</div>
+    <div><h2>${T("六个领域")}</h2><p class="muted" style="margin:4px 0 14px;font-size:13px">${T("领域分 = 已打分项的加权平均；少于 3 项打分时标“覆盖不足”")}</p>
+    <div class="dbars">${dstats.map((s,i)=>`<div class="drow"><a href="#d${i+1}">${esc(s.name)}</a><div class="bar"><i style="width:${s.avg?s.avg*10:0}%"></i></div><span class="num" style="text-align:right">${s.avg?f1(s.avg):T("覆盖不足")}</span></div>`).join("")}</div></div></section>`;
 
   dstats.forEach((s, di) => {
-    html += `<section class="card" id="d${di+1}" aria-label="${esc(s.name)}"><div class="dhead"><h2>${esc(s.name)}</h2><span class="avg num">${s.avg?`领域平均 ${f1(s.avg)}`:"覆盖不足"} · 已打分 ${s.n}/${s.total}</span></div>
-      <div class="domain"><div>${radar(s.its.map(x=>x.name), s.its.map(x=>x.score), 300, s.name + "雷达图")}</div><div class="items">` +
+    html += `<section class="card" id="d${di+1}" aria-label="${esc(s.name)}"><div class="dhead"><h2>${esc(s.name)}</h2><span class="avg num">${s.avg?`${T("领域平均")} ${f1(s.avg)}`:T("覆盖不足")} · ${T("已打分")} ${s.n}/${s.total}</span></div>
+      <div class="domain"><div>${radar(s.its.map(x=>x.name), s.its.map(x=>x.score), 300, s.name + T(" 雷达图"))}</div><div class="items">` +
       s.its.map(it => { const [lb, cls] = label(it);
         const srcs = it.sources ? `<div class="srcs">${Object.entries(it.sources).map(([k,v])=>`<span class="src">${esc(k)} ${isNum(v)?v:(v?esc(v):"—")}</span>`).join("")}</div>` : "";
-        return `<div class="item"><div class="itop"><span class="iname"><small class="num">${it.no}</small>${esc(it.name)}${it.weight < 1 ? ` <span class="src">低权重</span>` : ""}</span><div class="bar"><i style="width:${isNum(it.score)?it.score*10:0}%"></i></div><span class="iscore num">${isNum(it.score)?it.score:"—"}</span><span class="chip ${cls}">${lb}</span></div>
-          ${it.advice?`<div class="advice"><b>建议</b> ${esc(it.advice)}</div>`:""}${srcs}
-          <details><summary>查看证据${it.grade?`（${esc(it.grade)} 级）`:""}</summary>${it.support?`<p><b>支持：</b>${esc(it.support)}</p>`:""}${it.counter?`<p><b>反面 / 边界：</b>${esc(it.counter)}</p>`:""}${it.note?`<p><b>说明：</b>${esc(it.note)}</p>`:""}</details></div>`; }).join("") +
+        return `<details class="item"><summary title="${T("点开看证据")}"><div class="itop"><span class="iname"><small class="num">${it.no}</small>${esc(it.name)}${it.weight < 1 ? ` <span class="src">${T("低权重")}</span>` : ""}</span><div class="bar"><i style="width:${isNum(it.score)?it.score*10:0}%"></i></div><span class="iscore num">${isNum(it.score)?it.score:"—"}${TRI}</span><span class="chip ${cls}">${lb}</span></div>
+          ${it.advice?`<div class="advice"><b>${T("建议")}</b> ${esc(it.advice)}</div>`:""}${srcs}</summary>${evidence(it)}</details>`; }).join("") +
       `</div></div></section>`;
   });
 
   const eb = d.evidence_basis || {};
   if (eb.sources || eb.range || eb.sampling){
-    html += `<section class="card"><h2>证据基础</h2>`;
-    if (Array.isArray(eb.sources) && eb.sources.length) html += `<div class="tablewrap" style="margin-top:12px"><table><tr><th>数据来源</th><th>位置</th><th>等级</th><th>情况</th></tr>${eb.sources.map(s=>`<tr><td>${esc(s.name)}</td><td>${esc(s.where||"")}</td><td>${esc(s.grade||"—")}</td><td>${esc(s.status||"")}</td></tr>`).join("")}</table></div>`;
-    html += `<dl class="kv">${eb.range?`<dt>时间范围</dt><dd>${esc(eb.range)}</dd>`:""}${eb.sampling?`<dt>抽样阅读</dt><dd>${esc(eb.sampling)}</dd>`:""}${eb.coverage?`<dt>覆盖程度</dt><dd>${esc(eb.coverage)}${eb.coverage_reason?`：${esc(eb.coverage_reason)}`:""}</dd>`:""}</dl></section>`;
+    html += `<section class="card"><h2>${T("证据基础")}</h2>`;
+    if (Array.isArray(eb.sources) && eb.sources.length) html += `<div class="tablewrap" style="margin-top:12px"><table><tr><th>${T("数据来源")}</th><th>${T("位置")}</th><th>${T("等级")}</th><th>${T("情况")}</th></tr>${eb.sources.map(s=>`<tr><td>${esc(s.name)}</td><td>${esc(s.where||"")}</td><td>${esc(s.grade||"—")}</td><td>${esc(s.status||"")}</td></tr>`).join("")}</table></div>`;
+    html += `<dl class="kv">${eb.range?`<dt>${T("时间范围")}</dt><dd>${esc(eb.range)}</dd>`:""}${eb.sampling?`<dt>${T("抽样阅读")}</dt><dd>${esc(eb.sampling)}</dd>`:""}${eb.coverage?`<dt>${T("覆盖程度")}</dt><dd>${esc(eb.coverage)}${eb.coverage_reason?`${zh ? "：" : ": "}${esc(eb.coverage_reason)}`:""}</dd>`:""}</dl></section>`;
   }
   if (Array.isArray(d.usage) && d.usage.length){
-    html += `<section class="card"><h2>使用数据</h2><div class="tablewrap" style="margin-top:12px"><table><tr><th>项目</th><th>数据</th><th>把握</th></tr>${d.usage.map(u=>`<tr><td>${esc(u.label)}</td><td>${esc(u.value)}</td><td>${esc(u.confidence||"")}</td></tr>`).join("")}</table></div>`;
-    if (Array.isArray(d.task_types) && d.task_types.length) html += `<h3 style="margin-top:18px">任务类型分布</h3><div class="tablewrap"><table><tr><th>来源</th><th>分布</th></tr>${d.task_types.map(t=>`<tr><td>${esc(t.source||"")}</td><td>${esc(t.distribution||"")}</td></tr>`).join("")}</table></div>`;
+    html += `<section class="card"><h2>${T("使用数据")}</h2><div class="tablewrap" style="margin-top:12px"><table><tr><th>${T("项目")}</th><th>${T("数据")}</th><th>${T("把握")}</th></tr>${d.usage.map(u=>`<tr><td>${esc(u.label)}</td><td>${esc(u.value)}</td><td>${esc(u.confidence||"")}</td></tr>`).join("")}</table></div>`;
+    if (Array.isArray(d.task_types) && d.task_types.length) html += `<h3 style="margin-top:18px">${T("任务类型分布")}</h3><div class="tablewrap"><table><tr><th>${T("来源")}</th><th>${T("分布")}</th></tr>${d.task_types.map(t=>`<tr><td>${esc(t.source||"")}</td><td>${esc(t.distribution||"")}</td></tr>`).join("")}</table></div>`;
     html += `</section>`;
   }
   if (Array.isArray(d.merged_from) && d.merged_from.length){
-    html += `<section class="card"><h2>合并来源</h2><div class="tablewrap" style="margin-top:12px"><table><tr><th>报告</th><th>覆盖范围</th><th>说明</th></tr>${d.merged_from.map(m=>`<tr><td>${esc(m.tool)}</td><td>${esc(m.range||"")}</td><td>${esc(m.note||"")}</td></tr>`).join("")}</table></div></section>`;
+    html += `<section class="card"><h2>${T("合并来源")}</h2><div class="tablewrap" style="margin-top:12px"><table><tr><th>${T("报告")}</th><th>${T("覆盖范围")}</th><th>${T("说明")}</th></tr>${d.merged_from.map(m=>`<tr><td>${esc(m.tool)}</td><td>${esc(m.range||"")}</td><td>${esc(m.note||"")}</td></tr>`).join("")}</table></div></section>`;
   }
-  if (Array.isArray(d.limitations) && d.limitations.length) html += `<section class="card"><h2>局限说明</h2><ul class="lim">${d.limitations.map(l=>`<li>${esc(l)}</li>`).join("")}</ul></section>`;
-  html += `<p class="foot">这份评估由 AI 根据自己能看到的使用记录生成，不是标准化心理测评。</p>${signHTML(d)}`;
+  if (Array.isArray(d.limitations) && d.limitations.length) html += `<section class="card"><h2>${T("局限说明")}</h2><ul class="lim">${d.limitations.map(l=>`<li>${esc(l)}</li>`).join("")}</ul></section>`;
+  html += `<p class="foot">${T("这份评估由 AI 根据自己能看到的使用记录生成，不是标准化心理测评。")}</p>${signHTML(d)}`;
 
   const root = document.getElementById("report");
   root.innerHTML = html;
@@ -399,23 +570,22 @@ function render(raw, opts = {}){
 }
 
 /* ---------- export ---------- */
-let CURRENT = null;
 function toMarkdown(raw){
-  const d = normalize(raw);
+  const d = normalize(localize(raw)), zh = LANG === "zh", c = zh ? "：" : ": ", par = v => zh ? `（${v}）` : ` (${v})`;
   const L = [];
-  L.push(`# ${d.title || "AI 能力画像"}`, "");
-  L.push([d.date && `评估日期：${d.date}`, d.tool && `评估工具：${d.tool}`, d.timezone && `时区：${d.timezone}`, isNum(d.longest_usage_months) && `单一工具最长使用（可见记录）：${d.longest_usage_months} 个月`].filter(Boolean).join(" ｜ "), "");
-  L.push("## 总评", ...(Array.isArray(d.summary)?d.summary:[d.summary]).filter(Boolean), "");
-  if (d.influence) L.push(`**影响评价的因素：** ${d.influence}`, "");
-  if (Array.isArray(d.strengths)) { L.push("## 最强的地方"); d.strengths.forEach(s => { const it = d.items[s.no-1]; if (it) L.push(`- **${it.name}（${isNum(it.score)?it.score:"—"}）**：${s.reason||""}`); }); L.push(""); }
-  if (Array.isArray(d.priorities)) { L.push("## 最该补的五项"); d.priorities.forEach((p,i) => { const it = d.items[p.no-1]; if (it) L.push(`${i+1}. **${it.name}（${isNum(it.score)?it.score:"—"}）**：${p.reason||""}`); }); L.push(""); }
-  L.push("## 逐项评分", "", "| 编号 | 领域 | 项目 | 分数 | 支持证据 | 反面 / 边界 | 建议 |", "|---|---|---|---|---|---|---|");
+  L.push(`# ${d.title || T("AI 能力画像")}`, "");
+  L.push([d.date && `${T("评估日期")}${c}${d.date}`, d.tool && `${T("评估工具")}${c}${d.tool}`, d.timezone && `${T("时区")}${c}${d.timezone}`, isNum(d.longest_usage_months) && `${T("单一工具最长使用（可见记录）")}${c}${d.longest_usage_months}${zh ? " 个月" : " months"}`].filter(Boolean).join(zh ? " ｜ " : " | "), "");
+  L.push("## " + T("总评"), ...(Array.isArray(d.summary)?d.summary:[d.summary]).filter(Boolean), "");
+  if (d.influence) L.push(`**${T("影响评价的因素：")}** ${d.influence}`, "");
+  if (Array.isArray(d.strengths)) { L.push("## " + T("最强的地方")); d.strengths.forEach(s => { const it = d.items[s.no-1]; if (it) L.push(`- **${it.name}${par(isNum(it.score)?it.score:"—")}**${c}${s.reason||""}`); }); L.push(""); }
+  if (Array.isArray(d.priorities)) { L.push("## " + T("最该补的五项")); d.priorities.forEach((p,i) => { const it = d.items[p.no-1]; if (it) L.push(`${i+1}. **${it.name}${par(isNum(it.score)?it.score:"—")}**${c}${p.reason||""}`); }); L.push(""); }
+  L.push("## " + T("逐项评分"), "", T("| 编号 | 领域 | 项目 | 分数 | 支持证据 | 反面 / 边界 | 建议 |"), "|---|---|---|---|---|---|---|");
   const cell = s => String(s||"").replace(/\|/g,"／").replace(/\n/g," ");
-  d.items.forEach(it => L.push(`| ${it.no} | ${it.domain} | ${it.name}${it.weight<1?"（低权重）":""} | ${it.status==="na"?"不适用":(isNum(it.score)?it.score:"证据不足")} | ${cell(it.support)} | ${cell(it.counter)} | ${cell(it.advice)} |`));
+  d.items.forEach(it => L.push(`| ${it.no} | ${it.domain} | ${it.name}${it.weight<1?par(T("低权重")):""} | ${it.status==="na"?T("不适用"):(isNum(it.score)?it.score:T("证据不足"))} | ${cell(it.support)} | ${cell(it.counter)} | ${cell(it.advice)} |`));
   L.push("");
-  if (Array.isArray(d.limitations)) { L.push("## 局限说明", ...d.limitations.map(x=>`- ${x}`), ""); }
+  if (Array.isArray(d.limitations)) { L.push("## " + T("局限说明"), ...d.limitations.map(x=>`- ${x}`), ""); }
   L.push("---", creditText(d), "");
-  L.push("## 数据块", "", "```json", JSON.stringify(raw, null, 1), "```", "");
+  L.push("## " + T("数据块"), "", "```json", JSON.stringify(raw, null, 1), "```", "");
   return L.join("\n");
 }
 document.getElementById("exportbtn").addEventListener("click", () => {
@@ -430,17 +600,24 @@ try { if (window.claude && typeof window.claude.use === "function") window.claud
 async function saveFile(md){
   const m = document.getElementById("copymsg");
   if (DL){
-    try { await DL.save({filename:"ai-profile.md", data: md}); m.textContent = "已发起下载"; } catch(e){ m.textContent = "下载没有完成，可以点“复制全文”。"; }
+    try { await DL.save({filename:"ai-profile.md", data: md}); m.textContent = T("已发起下载"); } catch(e){ m.textContent = T("下载没有完成，可以点“复制全文”。"); }
     return;
   }
-  try { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([md], {type:"text/markdown"})); a.download = "ai-profile.md"; document.body.appendChild(a); a.click(); a.remove(); m.textContent = "如果下载没有开始，请点“复制全文”。"; }
-  catch(e){ m.textContent = "当前环境不支持直接下载，请点“复制全文”。"; }
+  try { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([md], {type:"text/markdown"})); a.download = "ai-profile.md"; document.body.appendChild(a); a.click(); a.remove(); m.textContent = T("如果下载没有开始，请点“复制全文”。"); }
+  catch(e){ m.textContent = T("当前环境不支持直接下载，请点“复制全文”。"); }
 }
 document.getElementById("copybtn").addEventListener("click", async () => {
   const t = document.getElementById("exportarea"); const m = document.getElementById("copymsg");
-  try { await navigator.clipboard.writeText(t.value); m.textContent = "已复制"; } catch(e){ t.select(); m.textContent = "请按 Ctrl/Cmd + C 复制已选中的内容"; }
+  try { await navigator.clipboard.writeText(t.value); m.textContent = T("已复制"); } catch(e){ t.select(); m.textContent = T("请按 Ctrl/Cmd + C 复制已选中的内容"); }
 });
 document.getElementById("closeexport").addEventListener("click", () => { document.getElementById("exportbox").style.display = "none"; });
+
+document.getElementById("langbtn").addEventListener("click", e => {
+  if (!CURRENT) return;
+  LANG = e.currentTarget.dataset.to; const open = [...document.querySelectorAll("#report details")].map(x => x.open), y = window.scrollY;
+  render(CURRENT, OPTS); document.querySelectorAll("#report details").forEach((x, i) => { x.open = !!open[i]; }); window.scrollTo(0, y);
+  document.getElementById("exportbox").style.display = "none";
+});
 
 /* ---------- loader ---------- */
 const msg = document.getElementById("msg");
@@ -448,12 +625,12 @@ function fail(t){ msg.textContent = t; msg.classList.add("show"); }
 function ok(){ msg.classList.remove("show"); }
 function loadText(text){
   const d = extractJSON(text);
-  if (!d){ fail("没有在报告里找到数据块。请确认 AI 按评估指令第七步，在报告末尾输出了 ```json 开头的数据块，并且复制完整。"); return; }
+  if (!d){ fail(T("没有在报告里找到数据块。请确认 AI 按评估指令第七步，在报告末尾输出了 ```json 开头的数据块，并且复制完整。")); return; }
   ok(); render(d); document.getElementById("pastebox").classList.remove("open"); window.scrollTo({top:0});
 }
 document.getElementById("file").addEventListener("change", e => {
   const f = e.target.files && e.target.files[0]; if (!f) return;
-  const r = new FileReader(); r.onload = () => loadText(String(r.result)); r.onerror = () => fail("文件读取失败，请换成粘贴的方式。"); r.readAsText(f, "utf-8"); e.target.value = "";
+  const r = new FileReader(); r.onload = () => loadText(String(r.result)); r.onerror = () => fail(T("文件读取失败，请换成粘贴的方式。")); r.readAsText(f, "utf-8"); e.target.value = "";
 });
 document.getElementById("pastebtn").addEventListener("click", () => { document.getElementById("pastebox").classList.toggle("open"); document.getElementById("pastearea").focus(); });
 document.getElementById("renderbtn").addEventListener("click", () => loadText(document.getElementById("pastearea").value));
