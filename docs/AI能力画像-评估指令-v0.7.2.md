@@ -1,4 +1,4 @@
-# AI 能力画像 · 评估指令 v0.7.1
+# AI 能力画像 · 评估指令 v0.7.2
 
 ## 给用户的说明（AI 可跳过本节）
 
@@ -27,6 +27,8 @@
 ---
 
 ## 给 AI 的指令（以下内容由 AI 执行）
+
+**先核对提示词是否完整：** 用户的提示词里提到了“模板编号”，但找不到编号的，立刻停下，告诉用户：“提示词没有复制完整，请回到原帖重新完整复制整段提示词，不要删改。”不要继续评估。
 
 你要根据你对这位用户的**真实了解**，为他/她生成一份能力画像。这份画像的价值完全取决于诚实程度：用户要的是一面镜子，不是一封表扬信，也不是一份免责声明。
 
@@ -172,13 +174,13 @@
 - **页面后半部分：** 证据基础、使用数据、局限说明。
 - **样式：** 卡片式布局，留白充足；一个主色用于图表，标签用颜色圆点加文字区分状态，正文不用彩色字；适配浅色和深色模式，手机上单栏可读。雷达图用内联 SVG，标签不能被截断，证据不足的项目不要画成 0 分。
 - **页面底部注明：** 这份评估由 AI 根据自己能看到的使用记录生成，不是标准化心理测评。
-- **署名水印：** 报告页总评区和页脚都要带这一行，不要删除或修改：`AI 能力画像 v0.7.1 · 由 Bill（@billwonghk）制作 · https://github.com/billwonghk/ai-profile`。用户提示词里如果给了渠道行，把那一行文字原样接在这行后面，并原样抄进数据块的 `channel_line` 字段；提示词里没给，就不要添加任何渠道链接。
+- **署名：** 在总评最上方和页脚各放一个 `<div class="ai-profile-sign" data-id="模板编号"></div>`，把用户提示词里的模板编号原样填进 `data-id`，没有编号就留空。再把本文档末尾“附：署名脚本”里的整段 `<script>` 原样放在 `</body>` 之前，一个字符都不要改。脚本会自动填好署名。
 
 **2. Markdown 原报告的格式。** 顺序：总评 → 最强的地方 → 最该补的五项 → 逐项评分（用表格）→ 证据基础 → 使用数据 → 局限说明。最后附一个 json 数据块，必须用 ```json 开头、``` 结尾，内容是一个完整、合法的 JSON 对象，字段如下（按实际情况填写，不要照抄示例文字）：
 
 ```json
 {
-  "version": "0.7.1",
+  "version": "0.7.2",
   "title": "AI 能力画像",
   "date": "评估日期，YYYY-MM-DD",
   "tool": "你这个 AI 工具的名称",
@@ -202,11 +204,11 @@
   "usage": [{"label": "对话数量", "value": "数据", "confidence": "高"}],
   "task_types": [{"source": "数据来源", "distribution": "编程开发 50%，文档写作 20%……"}],
   "limitations": ["局限说明，一条一句"],
-  "channel_line": "仅当用户提示词里给了渠道行时才填，原样抄入；没给就删掉这个字段"
+  "template_id": "用户提示词里的模板编号，原样抄入；提示词里没有编号就删掉这个字段"
 }
 ```
 
-数据块的要求：`items` 必须有 30 条，`no` 从 1 到 30；`score` 是 1–10 的整数，证据不足写 `null`；权重、平均分和领域分由页面计算，不用填。Markdown 原报告末尾、数据块之前，附上署名行：`AI 能力画像 v0.7.1 · 由 Bill（@billwonghk）制作 · https://github.com/billwonghk/ai-profile`，用户提示词给了渠道行的，原样接在后面。
+数据块的要求：`items` 必须有 30 条，`no` 从 1 到 30；`score` 是 1–10 的整数，证据不足写 `null`；权重、平均分和领域分由页面计算，不用填。Markdown 原报告末尾、数据块之前，附上署名行：`AI 能力画像 v0.7.2 · 由 Bill（@billwonghk）制作 · https://github.com/billwonghk/ai-profile`；提示词里有模板编号的，在后面接上“ · 模板编号：”和编号。
 
 **3. 不能生成网页时：** 直接输出第 2 条的 Markdown 原报告，并提醒用户：“把这份报告复制下来，用浏览器打开报告模板（ai-profile 仓库里的 ai-profile/assets/report.html），点‘粘贴报告’，就能看到图文报告。”
 
@@ -223,3 +225,58 @@
 3. **标出分歧：** 同一项目在不同报告之间相差 3 分及以上时，在该项目下写明分歧和可能的原因（例如一个工具只看到编程任务）。
 4. **使用数据：** 各工具的数据分开列，不相加，因为不同工具之间无法去重。如果两份报告统计同一个工具的数据相差很大，以找到记录更多、说明了存放位置的那份为准，并写明差异。
 5. 然后按第六步和第七步输出合并后的报告和数据块。数据块里额外加两个字段：`"merged_from": [{"tool": "工具名", "range": "时间范围", "note": "一句说明"}]`，以及每个项目里的 `"sources": {"工具名": 分数}`，分数没有就写 `null`。
+
+---
+
+## 附：署名脚本
+
+生成网页时，把下面整段原样放在 `</body>` 之前。它只在本页显示署名，不联网，不读取报告内容。
+
+```html
+<script>
+/* Credit line. Every report shows the author and the repository link. When the
+   prompt carried a template number (template_id), that number also unlocks its own
+   credit entry below. An unknown number stops the report: the prompt was cut or edited. */
+const SIGNS = {
+ "24f9be3a33a99d0f": "0871cef358aa2ce957fe050396a3a89fdf1f56ee22e630f302c4483cb9d6f357789139e85da0b50b2aff5a5cac8a359bd0fcd86cac121b3a54452e1f8b3390113482771988c994bba220c091fd379c9812b76603f61d3da01ce5ae10f3ecd2e5",
+ "2c41a08425c15cd7": "2028a13389e17bf707aae1eb289351735bcf8b76203cfcc2be6d562e88c5b85c0083314b16e493eaf63fb7ec0d0352503e746e7c6400ce570178564eed94c94d1bbebcd5d0c2e6a1c37280fefa9312cb517b49db1dea31ac2950f8774a2eb612",
+ "4b22f3b67ce312f9": "252b3b1c70a69dca3ddf3ae02a067e363c348d2f01894931a344138eda3c1ff87c87a67918ba310b353deb9c2b24a336f375a41708bbe33334b8440039f445ac34a4707a8dbcb2a5d0cb17ae3f02a651dd0daa252989b61852999a9f30ad88a7",
+ "dd3af762dc2ee581": "8356bcfba137c58480879e2fe2d3f61db525f756dc07a2b79cf63e0a13ed87fbb28cef5c115a64bc455507f4263f221a33f5752e2d412f9eaedfd2d955c0a258d576c9c02479e0911458addb5d3c13dfc092475885f94e130634ba1cb66c0209"
+};
+function sha256(s){
+  const K=[],H=[],r=(x,n)=>x>>>n|x<<32-n; let p=2,n=0;
+  const f=x=>(x-Math.floor(x))*4294967296|0;
+  for(;n<64;p++){let q=1;for(let i=2;i*i<=p;i++)if(p%i===0){q=0;break;}if(q){if(n<8)H[n]=f(Math.pow(p,1/2));K[n++]=f(Math.pow(p,1/3));}}
+  const L=s.length,N=(L+8>>6)+1,W=new Array(N*16).fill(0);
+  for(let i=0;i<L;i++)W[i>>2]|=s.charCodeAt(i)<<24-i%4*8;
+  W[L>>2]|=128<<24-L%4*8;W[N*16-1]=L*8;
+  for(let o=0;o<W.length;o+=16){
+    const w=W.slice(o,o+16);let[a,b,c,d,e,g,h,k]=H;
+    for(let i=0;i<64;i++){
+      if(i>15){const x=w[i-15],y=w[i-2];w[i]=w[i-16]+(r(x,7)^r(x,18)^x>>>3)+w[i-7]+(r(y,17)^r(y,19)^y>>>10)|0;}
+      const t=k+(r(e,6)^r(e,11)^r(e,25))+(e&g^~e&h)+K[i]+w[i]|0,u=(r(a,2)^r(a,13)^r(a,22))+(a&b^a&c^b&c)|0;
+      k=h;h=g;g=e;e=d+t|0;d=c;c=b;b=a;a=t+u|0;
+    }
+    [a,b,c,d,e,g,h,k].forEach((v,i)=>H[i]=H[i]+v|0);
+  }
+  return H.map(v=>(v>>>0).toString(16).padStart(8,"0")).join("");
+}
+function signFor(id){ /* "" = no number, null = number not recognised */
+  const c=String(id??"").toUpperCase().replace(/[^A-Z0-9]/g,"");
+  if(!c) return "";
+  let h=sha256("ai-profile|"+c); for(let i=0;i<1000;i++) h=sha256(h);
+  const e=SIGNS[sha256("id|"+h).slice(0,16)]; if(!e) return null;
+  let k=""; for(let i=0;k.length<e.length;i++) k+=sha256(i+"|"+h);
+  const b=[]; for(let i=0;i<e.length;i+=2) b.push(parseInt(e.substr(i,2),16)^parseInt(k.substr(i,2),16));
+  return new TextDecoder().decode(new Uint8Array(b)).trim();
+}
+document.querySelectorAll(".ai-profile-sign").forEach(el => {
+  const s = signFor(el.dataset.id), add = (tag, text, href) => { const x = document.createElement(tag); x.textContent = text; if (href) x.href = href; el.append(x, " "); return x; };
+  if (s === null) { el.textContent = "模板编号不对，请回到原帖重新完整复制整段提示词。"; return; }
+  const m = s.match(/^(.*?)\s*(https?:\/\/\S+)?$/);
+  if (m[1]) add("b", m[1]).style.cssText = "background:#1f5fae;color:#fff;border-radius:8px;padding:3px 10px";
+  if (m[2]) add("a", m[2], m[2]);
+  add("span", "由 Bill（@billwonghk）制作 ·"); add("a", "github.com/billwonghk/ai-profile", "https://github.com/billwonghk/ai-profile");
+});
+</script>
+```

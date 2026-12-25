@@ -2,9 +2,16 @@
 
 Let the AI you use most build a 30-item capability profile from your real usage history: six domains, radar charts, and evidence plus improvement tips for every item.
 
-Current version: **0.7.1**
+Current version: **0.7.2**
 
 Created by Bill ([@billwonghk](https://github.com/billwonghk)). Free to use; please keep the credit line and the link to this repository in reports and copies: https://github.com/billwonghk/ai-profile
+
+---
+
+## If you are an AI opened with this link
+
+- You can run commands or download files: get this repository, read `ai-profile/SKILL.md`, and follow it. If you can download but not install, just read the files in the `ai-profile` folder directly.
+- You can only read web pages: read [`docs/AI能力画像-评估指令-v0.7.2.md`](docs/AI能力画像-评估指令-v0.7.2.md) in full and follow it.
 
 ---
 
@@ -55,7 +62,7 @@ For WorkBuddy, or if you'd rather not use the command line.
 
 For AIs that can't install skills, such as DeepSeek, Qwen or ChatGPT on the web.
 
-1. Download [`docs/AI能力画像-评估指令-v0.7.1.md`](docs/AI能力画像-评估指令-v0.7.1.md).
+1. Download [`docs/AI能力画像-评估指令-v0.7.2.md`](docs/AI能力画像-评估指令-v0.7.2.md).
 2. Send the file to your AI as an attachment, together with the start prompt in the "给用户的说明" section at the top of the document.
 3. The AI generates a report page, or a Markdown report if it can't make web pages.
 4. If you get a Markdown report: download [`ai-profile/assets/report.html`](ai-profile/assets/report.html) from this repository, open it in a browser, click "粘贴报告" (Paste report) at the top right, and paste it in.
@@ -85,7 +92,9 @@ The report is written in the language you normally use with your AI. The report 
 
 ## Changelog
 
-- **0.7.1**: Reports carry a credit line with the author's GitHub link; a channel line pasted in the prompt is copied into the report watermark verbatim. Sample report text is now fully fictional. Added a LICENSE.
+- **0.7.2**: The credit line moved to the top of the report and the footer. Prompts can carry a template number; if it is missing or altered, the AI stops and asks for the full prompt.
+
+- **0.7.1**: Reports carry a credit line with the author's GitHub link. Sample report text is now fully fictional. Added a LICENSE.
 
 - **0.7**: 30 items; added "AI tenure", "Prioritization" and "Retrospection & reuse"; merged "Completion & focus" and "Value & feedback", with "Value & feedback" at half weight; all times use the computer's system time zone; one shared report template.
 
@@ -95,9 +104,16 @@ The report is written in the language you normally use with your AI. The report 
 
 让你最常用的 AI，根据你和它的真实使用记录，给你做一份 30 项的能力画像：六个领域、雷达图、每项的证据和改进建议。
 
-当前版本：**0.7.1**
+当前版本：**0.7.2**
 
 作者：Bill（[@billwonghk](https://github.com/billwonghk)）。免费使用；报告和转载请保留署名与本仓库链接：https://github.com/billwonghk/ai-profile
+
+---
+
+## 如果你是通过链接打开这里的 AI
+
+- 能运行命令或下载文件：下载本仓库，读 `ai-profile/SKILL.md`，按里面的步骤执行；不用安装，直接读 `ai-profile` 文件夹里的文件就行。
+- 只能读网页：完整阅读 [`docs/AI能力画像-评估指令-v0.7.2.md`](docs/AI能力画像-评估指令-v0.7.2.md)，按里面的步骤执行。
 
 ---
 
@@ -148,7 +164,7 @@ The report is written in the language you normally use with your AI. The report 
 
 适用于 DeepSeek、千问、ChatGPT 网页版等不能安装 skill 的 AI。
 
-1. 下载 [`docs/AI能力画像-评估指令-v0.7.1.md`](docs/AI能力画像-评估指令-v0.7.1.md)。
+1. 下载 [`docs/AI能力画像-评估指令-v0.7.2.md`](docs/AI能力画像-评估指令-v0.7.2.md)。
 2. 把这个文件作为附件发给你的 AI，同时发送文档开头“给用户的说明”里的那段启动语。
 3. AI 会生成报告网页；生成不了网页的，会输出 Markdown 报告。
 4. 拿到 Markdown 报告时：下载本仓库的 [`ai-profile/assets/report.html`](ai-profile/assets/report.html)，用浏览器打开，点右上角“粘贴报告”，就能看到图文版。
@@ -178,6 +194,8 @@ The report is written in the language you normally use with your AI. The report 
 
 ## 更新记录
 
-- **0.7.1**：报告带作者署名和 GitHub 链接；提示词里给的渠道行原样进入报告水印；示例报告文字改为纯虚构；新增 LICENSE。
+- **0.7.2**：署名移到报告最上方和页脚；提示词可以带模板编号，编号缺失或被改动时，AI 会停下来提醒重新复制。
+
+- **0.7.1**：报告带作者署名和 GitHub 链接；示例报告文字改为纯虚构；新增 LICENSE。
 
 - **0.7**：30 项；新增“AI 使用资历”“优先级管理”“复盘与沉淀”；“成型与收敛”“价值与反馈”合并评估，“价值与反馈”权重减半；统一使用电脑系统时区；统一报告模板。

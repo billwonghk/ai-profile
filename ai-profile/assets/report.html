@@ -122,9 +122,12 @@ ul.lim li{margin:6px 0;color:var(--ink-2)}
 .kv{display:grid;grid-template-columns:7em 1fr;gap:6px 14px;font-size:14px;margin-top:10px}
 .kv dt{color:var(--ink-3)} .kv dd{margin:0}
 .foot{text-align:center;font-size:12.5px;color:var(--ink-3);margin-top:8px}
-.credit{font-size:12.5px;color:var(--ink-3);margin:-6px 0 12px;overflow-wrap:anywhere}
-.credit a,.foot a{color:var(--accent);text-decoration:none}
-.credit a:hover,.foot a:hover{text-decoration:underline}
+.sign{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:13px;color:var(--ink-2);overflow-wrap:anywhere}
+.sign .who{font-size:15px;font-weight:700;color:#fff;background:#1f5fae;border-radius:8px;padding:4px 12px}
+.sign a{color:var(--accent);text-decoration:none}
+.sign a:hover{text-decoration:underline}
+.hero .sign{grid-column:1/-1;padding-bottom:14px;border-bottom:1px solid var(--line)}
+#report>.sign{justify-content:center;margin-top:10px}
 svg text{fill:var(--ink-2);font-family:var(--font)}
 .rg{fill:none;stroke:var(--line)} .ra{stroke:var(--line)}
 .rarea{fill:var(--accent-soft);stroke:var(--accent);stroke-width:2;stroke-linejoin:round}
@@ -143,7 +146,7 @@ svg text{fill:var(--ink-2);font-family:var(--font)}
 <body>
 <div class="wrap">
   <div class="toolbar">
-    <span class="brand">AI 能力画像 · 报告查看器 v0.7.1</span>
+    <span class="brand">AI 能力画像 · 报告查看器 v0.7.2</span>
     <div class="btns">
       <label class="filebtn" id="filelabel">上传报告文件<input type="file" id="file" accept=".md,.json,.txt,text/plain,application/json"></label>
       <button type="button" id="pastebtn">粘贴报告</button>
@@ -167,7 +170,7 @@ svg text{fill:var(--ink-2);font-family:var(--font)}
 <div id="tt" role="tooltip"></div>
 <script>
 const EMBEDDED = /*__DATA__*/null;
-const SAMPLE = {"version": "0.7.1", "longest_usage_months": 9, "title": "AI 能力画像（示例）", "date": "2026-11-20", "tool": "示例 AI", "timezone": "示例时区", "summary": ["这是一份示例报告，人物和数据都是虚构的。", "示例用户擅长把复杂任务拆成清楚的步骤，也会核查 AI 的输出。", "短板在于开了不少项目，部分停在半路。", "最值得先做的一件事：挑一个项目做到能给别人用。"], "influence": "示例：未发现“多鼓励我”这类设置（示例数据）。", "items": [{"no": 1, "score": 7, "grade": "A", "support": "示例证据：在多个月份的对话中反复出现相关行为（示例数据）。", "counter": "示例：也有几次相反的表现（示例数据）。", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。"}, {"no": 2, "score": 8, "grade": "A", "support": "示例证据：在多个月份的对话中反复出现相关行为（示例数据）。", "counter": "示例：也有几次相反的表现（示例数据）。", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。"}, {"no": 3, "score": 6, "grade": "B", "support": "示例证据：在多个月份的对话中反复出现相关行为（示例数据）。", "counter": "示例：也有几次相反的表现（示例数据）。", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。"}, {"no": 4, "score": 7, "grade": "A", "support": "示例证据：在多个月份的对话中反复出现相关行为（示例数据）。", "counter": "示例：也有几次相反的表现（示例数据）。", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。"}, {"no": 5, "score": 6, "grade": "A", "support": "示例证据：在多个月份的对话中反复出现相关行为（示例数据）。", "counter": "示例：也有几次相反的表现（示例数据）。", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。"}, {"no": 6, "score": 8, "grade": "B", "support": "示例证据：在多个月份的对话中反复出现相关行为（示例数据）。", "counter": "示例：也有几次相反的表现（示例数据）。", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。"}, {"no": 7, "score": 7, "grade": "A", "support": "示例证据：在多个月份的对话中反复出现相关行为（示例数据）。", "counter": "示例：也有几次相反的表现（示例数据）。", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。"}, {"no": 8, "score": 6, "grade": "A", "support": "示例证据：在多个月份的对话中反复出现相关行为（示例数据）。", "counter": "示例：也有几次相反的表现（示例数据）。", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。"}, {"no": 9, "score": 8, "grade": "B", "support": "示例证据：在多个月份的对话中反复出现相关行为（示例数据）。", "counter": "示例：也有几次相反的表现（示例数据）。", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。"}, {"no": 10, "score": 6, "grade": "A", "support": "示例证据：在多个月份的对话中反复出现相关行为（示例数据）。", "counter": "示例：也有几次相反的表现（示例数据）。", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。"}, {"no": 11, "score": 7, "grade": "A", "support": "示例证据：在多个月份的对话中反复出现相关行为（示例数据）。", "counter": "示例：也有几次相反的表现（示例数据）。", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。"}, {"no": 12, "score": 8, "grade": "B", "support": "示例证据：在多个月份的对话中反复出现相关行为（示例数据）。", "counter": "示例：也有几次相反的表现（示例数据）。", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。"}, {"no": 13, "score": 6, "grade": "A", "support": "示例证据：在多个月份的对话中反复出现相关行为（示例数据）。", "counter": "示例：也有几次相反的表现（示例数据）。", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。"}, {"no": 14, "score": 7, "grade": "A", "support": "示例证据：在多个月份的对话中反复出现相关行为（示例数据）。", "counter": "示例：也有几次相反的表现（示例数据）。", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。"}, {"no": 15, "score": 6, "grade": "B", "support": "示例证据：在多个月份的对话中反复出现相关行为（示例数据）。", "counter": "示例：也有几次相反的表现（示例数据）。", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。"}, {"no": 16, "score": 8, "grade": "A", "support": "示例证据：在多个月份的对话中反复出现相关行为（示例数据）。", "counter": "示例：也有几次相反的表现（示例数据）。", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。"}, {"no": 17, "score": 7, "grade": "A", "support": "示例证据：在多个月份的对话中反复出现相关行为（示例数据）。", "counter": "示例：也有几次相反的表现（示例数据）。", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。"}, {"no": 18, "score": 7, "grade": "B", "support": "示例证据：在多个月份的对话中反复出现相关行为（示例数据）。", "counter": "示例：也有几次相反的表现（示例数据）。", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。"}, {"no": 19, "score": 6, "grade": "A", "support": "示例证据：在多个月份的对话中反复出现相关行为（示例数据）。", "counter": "示例：也有几次相反的表现（示例数据）。", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。"}, {"no": 20, "score": null, "grade": "A", "support": "证据不足：记录里没有足够的相关内容（示例数据）。", "counter": "", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。", "weight": 0.5}, {"no": 21, "score": 8, "grade": "B", "support": "示例证据：在多个月份的对话中反复出现相关行为（示例数据）。", "counter": "示例：也有几次相反的表现（示例数据）。", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。"}, {"no": 22, "score": 7, "grade": "A", "support": "示例证据：在多个月份的对话中反复出现相关行为（示例数据）。", "counter": "示例：也有几次相反的表现（示例数据）。", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。"}, {"no": 23, "score": 7, "grade": "A", "support": "示例证据：在多个月份的对话中反复出现相关行为（示例数据）。", "counter": "示例：也有几次相反的表现（示例数据）。", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。"}, {"no": 24, "score": 6, "grade": "B", "support": "示例证据：在多个月份的对话中反复出现相关行为（示例数据）。", "counter": "示例：也有几次相反的表现（示例数据）。", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。"}, {"no": 25, "score": 5, "grade": "A", "support": "示例证据：在多个月份的对话中反复出现相关行为（示例数据）。", "counter": "示例：也有几次相反的表现（示例数据）。", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。"}, {"no": 26, "score": 7, "grade": "A", "support": "示例证据：在多个月份的对话中反复出现相关行为（示例数据）。", "counter": "示例：也有几次相反的表现（示例数据）。", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。"}, {"no": 27, "score": 6, "grade": "B", "support": "示例证据：在多个月份的对话中反复出现相关行为（示例数据）。", "counter": "示例：也有几次相反的表现（示例数据）。", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。"}, {"no": 28, "score": 6, "grade": "A", "support": "示例证据：在多个月份的对话中反复出现相关行为（示例数据）。", "counter": "示例：也有几次相反的表现（示例数据）。", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。"}, {"no": 29, "score": 6, "grade": "A", "support": "示例证据：在多个月份的对话中反复出现相关行为（示例数据）。", "counter": "示例：也有几次相反的表现（示例数据）。", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。"}, {"no": 30, "score": 7, "grade": "B", "support": "示例证据：在多个月份的对话中反复出现相关行为（示例数据）。", "counter": "示例：也有几次相反的表现（示例数据）。", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。"}], "strengths": [{"no": 2, "reason": "示例理由。"}, {"no": 6, "reason": "示例理由。"}, {"no": 8, "reason": "示例理由。"}, {"no": 12, "reason": "示例理由。"}, {"no": 16, "reason": "示例理由。"}, {"no": 21, "reason": "示例理由。"}], "priorities": [{"no": 9, "reason": "示例理由。"}, {"no": 20, "reason": "示例理由。", "need_evidence": true}, {"no": 25, "reason": "示例理由。"}, {"no": 13, "reason": "示例理由。"}, {"no": 15, "reason": "示例理由。"}], "evidence_basis": {"sources": [{"name": "示例：本机会话日志", "where": "本机", "grade": "A", "status": "示例：120 个会话"}], "range": "示例：2026-01 至 2026-11", "sampling": "示例：抽读 20 段", "coverage": "中", "coverage_reason": "示例说明"}, "usage": [{"label": "对话数量", "value": "示例：120 个", "confidence": "高"}], "limitations": ["这是示例数据，不代表任何真实用户。"]};
+const SAMPLE = {"version": "0.7.2", "longest_usage_months": 9, "title": "AI 能力画像（示例）", "date": "2026-11-20", "tool": "示例 AI", "timezone": "示例时区", "summary": ["这是一份示例报告，人物和数据都是虚构的。", "示例用户擅长把复杂任务拆成清楚的步骤，也会核查 AI 的输出。", "短板在于开了不少项目，部分停在半路。", "最值得先做的一件事：挑一个项目做到能给别人用。"], "influence": "示例：未发现“多鼓励我”这类设置（示例数据）。", "items": [{"no": 1, "score": 7, "grade": "A", "support": "示例证据：在多个月份的对话中反复出现相关行为（示例数据）。", "counter": "示例：也有几次相反的表现（示例数据）。", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。"}, {"no": 2, "score": 8, "grade": "A", "support": "示例证据：在多个月份的对话中反复出现相关行为（示例数据）。", "counter": "示例：也有几次相反的表现（示例数据）。", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。"}, {"no": 3, "score": 6, "grade": "B", "support": "示例证据：在多个月份的对话中反复出现相关行为（示例数据）。", "counter": "示例：也有几次相反的表现（示例数据）。", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。"}, {"no": 4, "score": 7, "grade": "A", "support": "示例证据：在多个月份的对话中反复出现相关行为（示例数据）。", "counter": "示例：也有几次相反的表现（示例数据）。", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。"}, {"no": 5, "score": 6, "grade": "A", "support": "示例证据：在多个月份的对话中反复出现相关行为（示例数据）。", "counter": "示例：也有几次相反的表现（示例数据）。", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。"}, {"no": 6, "score": 8, "grade": "B", "support": "示例证据：在多个月份的对话中反复出现相关行为（示例数据）。", "counter": "示例：也有几次相反的表现（示例数据）。", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。"}, {"no": 7, "score": 7, "grade": "A", "support": "示例证据：在多个月份的对话中反复出现相关行为（示例数据）。", "counter": "示例：也有几次相反的表现（示例数据）。", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。"}, {"no": 8, "score": 6, "grade": "A", "support": "示例证据：在多个月份的对话中反复出现相关行为（示例数据）。", "counter": "示例：也有几次相反的表现（示例数据）。", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。"}, {"no": 9, "score": 8, "grade": "B", "support": "示例证据：在多个月份的对话中反复出现相关行为（示例数据）。", "counter": "示例：也有几次相反的表现（示例数据）。", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。"}, {"no": 10, "score": 6, "grade": "A", "support": "示例证据：在多个月份的对话中反复出现相关行为（示例数据）。", "counter": "示例：也有几次相反的表现（示例数据）。", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。"}, {"no": 11, "score": 7, "grade": "A", "support": "示例证据：在多个月份的对话中反复出现相关行为（示例数据）。", "counter": "示例：也有几次相反的表现（示例数据）。", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。"}, {"no": 12, "score": 8, "grade": "B", "support": "示例证据：在多个月份的对话中反复出现相关行为（示例数据）。", "counter": "示例：也有几次相反的表现（示例数据）。", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。"}, {"no": 13, "score": 6, "grade": "A", "support": "示例证据：在多个月份的对话中反复出现相关行为（示例数据）。", "counter": "示例：也有几次相反的表现（示例数据）。", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。"}, {"no": 14, "score": 7, "grade": "A", "support": "示例证据：在多个月份的对话中反复出现相关行为（示例数据）。", "counter": "示例：也有几次相反的表现（示例数据）。", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。"}, {"no": 15, "score": 6, "grade": "B", "support": "示例证据：在多个月份的对话中反复出现相关行为（示例数据）。", "counter": "示例：也有几次相反的表现（示例数据）。", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。"}, {"no": 16, "score": 8, "grade": "A", "support": "示例证据：在多个月份的对话中反复出现相关行为（示例数据）。", "counter": "示例：也有几次相反的表现（示例数据）。", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。"}, {"no": 17, "score": 7, "grade": "A", "support": "示例证据：在多个月份的对话中反复出现相关行为（示例数据）。", "counter": "示例：也有几次相反的表现（示例数据）。", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。"}, {"no": 18, "score": 7, "grade": "B", "support": "示例证据：在多个月份的对话中反复出现相关行为（示例数据）。", "counter": "示例：也有几次相反的表现（示例数据）。", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。"}, {"no": 19, "score": 6, "grade": "A", "support": "示例证据：在多个月份的对话中反复出现相关行为（示例数据）。", "counter": "示例：也有几次相反的表现（示例数据）。", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。"}, {"no": 20, "score": null, "grade": "A", "support": "证据不足：记录里没有足够的相关内容（示例数据）。", "counter": "", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。", "weight": 0.5}, {"no": 21, "score": 8, "grade": "B", "support": "示例证据：在多个月份的对话中反复出现相关行为（示例数据）。", "counter": "示例：也有几次相反的表现（示例数据）。", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。"}, {"no": 22, "score": 7, "grade": "A", "support": "示例证据：在多个月份的对话中反复出现相关行为（示例数据）。", "counter": "示例：也有几次相反的表现（示例数据）。", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。"}, {"no": 23, "score": 7, "grade": "A", "support": "示例证据：在多个月份的对话中反复出现相关行为（示例数据）。", "counter": "示例：也有几次相反的表现（示例数据）。", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。"}, {"no": 24, "score": 6, "grade": "B", "support": "示例证据：在多个月份的对话中反复出现相关行为（示例数据）。", "counter": "示例：也有几次相反的表现（示例数据）。", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。"}, {"no": 25, "score": 5, "grade": "A", "support": "示例证据：在多个月份的对话中反复出现相关行为（示例数据）。", "counter": "示例：也有几次相反的表现（示例数据）。", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。"}, {"no": 26, "score": 7, "grade": "A", "support": "示例证据：在多个月份的对话中反复出现相关行为（示例数据）。", "counter": "示例：也有几次相反的表现（示例数据）。", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。"}, {"no": 27, "score": 6, "grade": "B", "support": "示例证据：在多个月份的对话中反复出现相关行为（示例数据）。", "counter": "示例：也有几次相反的表现（示例数据）。", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。"}, {"no": 28, "score": 6, "grade": "A", "support": "示例证据：在多个月份的对话中反复出现相关行为（示例数据）。", "counter": "示例：也有几次相反的表现（示例数据）。", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。"}, {"no": 29, "score": 6, "grade": "A", "support": "示例证据：在多个月份的对话中反复出现相关行为（示例数据）。", "counter": "示例：也有几次相反的表现（示例数据）。", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。"}, {"no": 30, "score": 7, "grade": "B", "support": "示例证据：在多个月份的对话中反复出现相关行为（示例数据）。", "counter": "示例：也有几次相反的表现（示例数据）。", "advice": "示例建议：把这一项的做法写成固定清单，每次照着做。"}], "strengths": [{"no": 2, "reason": "示例理由。"}, {"no": 6, "reason": "示例理由。"}, {"no": 8, "reason": "示例理由。"}, {"no": 12, "reason": "示例理由。"}, {"no": 16, "reason": "示例理由。"}, {"no": 21, "reason": "示例理由。"}], "priorities": [{"no": 9, "reason": "示例理由。"}, {"no": 20, "reason": "示例理由。", "need_evidence": true}, {"no": 25, "reason": "示例理由。"}, {"no": 13, "reason": "示例理由。"}, {"no": 15, "reason": "示例理由。"}], "evidence_basis": {"sources": [{"name": "示例：本机会话日志", "where": "本机", "grade": "A", "status": "示例：120 个会话"}], "range": "示例：2026-01 至 2026-11", "sampling": "示例：抽读 20 段", "coverage": "中", "coverage_reason": "示例说明"}, "usage": [{"label": "对话数量", "value": "示例：120 个", "confidence": "高"}], "limitations": ["这是示例数据，不代表任何真实用户。"]};
 
 const DOMAINS = ["认知与判断","学习与执行","AI 驾驭力","业务与价值","沟通与协作","自我管理"];
 /* v0.6: 28 items. [name, domainIndex, weight] */
@@ -184,14 +187,48 @@ const N_ITEMS = ITEMS.length;
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const f1 = n => (Math.round(n*10)/10).toFixed(1);
 const isNum = v => typeof v === "number" && isFinite(v);
-/* Credit / watermark. The GitHub link is fixed in the template. A channel line
-   (the poster's channel profile) is NOT in this file: it arrives in the report
-   data as channel_line, copied verbatim from the prompt the user pasted. */
-const CREDIT = `AI 能力画像 v0.7.1 · 由 Bill（@billwonghk）制作 · <a href="https://github.com/billwonghk/ai-profile" target="_blank" rel="noopener">https://github.com/billwonghk/ai-profile</a>`;
-const channelHTML = d => {
-  const line = typeof d.channel_line === "string" ? d.channel_line.trim().slice(0, 200) : "";
-  if (!line) return "";
-  return " · " + esc(line).replace(/https?:\/\/[^\s<]+/g, u => `<a href="${u}" target="_blank" rel="noopener">${u}</a>`);
+/* Credit line. Every report shows the author and the repository link. When the
+   prompt carried a template number (template_id), that number also unlocks its own
+   credit entry below. An unknown number stops the report: the prompt was cut or edited. */
+const SIGNS = {
+ "24f9be3a33a99d0f": "0871cef358aa2ce957fe050396a3a89fdf1f56ee22e630f302c4483cb9d6f357789139e85da0b50b2aff5a5cac8a359bd0fcd86cac121b3a54452e1f8b3390113482771988c994bba220c091fd379c9812b76603f61d3da01ce5ae10f3ecd2e5",
+ "2c41a08425c15cd7": "2028a13389e17bf707aae1eb289351735bcf8b76203cfcc2be6d562e88c5b85c0083314b16e493eaf63fb7ec0d0352503e746e7c6400ce570178564eed94c94d1bbebcd5d0c2e6a1c37280fefa9312cb517b49db1dea31ac2950f8774a2eb612",
+ "4b22f3b67ce312f9": "252b3b1c70a69dca3ddf3ae02a067e363c348d2f01894931a344138eda3c1ff87c87a67918ba310b353deb9c2b24a336f375a41708bbe33334b8440039f445ac34a4707a8dbcb2a5d0cb17ae3f02a651dd0daa252989b61852999a9f30ad88a7",
+ "dd3af762dc2ee581": "8356bcfba137c58480879e2fe2d3f61db525f756dc07a2b79cf63e0a13ed87fbb28cef5c115a64bc455507f4263f221a33f5752e2d412f9eaedfd2d955c0a258d576c9c02479e0911458addb5d3c13dfc092475885f94e130634ba1cb66c0209"
+};
+function sha256(s){
+  const K=[],H=[],r=(x,n)=>x>>>n|x<<32-n; let p=2,n=0;
+  const f=x=>(x-Math.floor(x))*4294967296|0;
+  for(;n<64;p++){let q=1;for(let i=2;i*i<=p;i++)if(p%i===0){q=0;break;}if(q){if(n<8)H[n]=f(Math.pow(p,1/2));K[n++]=f(Math.pow(p,1/3));}}
+  const L=s.length,N=(L+8>>6)+1,W=new Array(N*16).fill(0);
+  for(let i=0;i<L;i++)W[i>>2]|=s.charCodeAt(i)<<24-i%4*8;
+  W[L>>2]|=128<<24-L%4*8;W[N*16-1]=L*8;
+  for(let o=0;o<W.length;o+=16){
+    const w=W.slice(o,o+16);let[a,b,c,d,e,g,h,k]=H;
+    for(let i=0;i<64;i++){
+      if(i>15){const x=w[i-15],y=w[i-2];w[i]=w[i-16]+(r(x,7)^r(x,18)^x>>>3)+w[i-7]+(r(y,17)^r(y,19)^y>>>10)|0;}
+      const t=k+(r(e,6)^r(e,11)^r(e,25))+(e&g^~e&h)+K[i]+w[i]|0,u=(r(a,2)^r(a,13)^r(a,22))+(a&b^a&c^b&c)|0;
+      k=h;h=g;g=e;e=d+t|0;d=c;c=b;b=a;a=t+u|0;
+    }
+    [a,b,c,d,e,g,h,k].forEach((v,i)=>H[i]=H[i]+v|0);
+  }
+  return H.map(v=>(v>>>0).toString(16).padStart(8,"0")).join("");
+}
+function signFor(id){ /* "" = no number, null = number not recognised */
+  const c=String(id??"").toUpperCase().replace(/[^A-Z0-9]/g,"");
+  if(!c) return "";
+  let h=sha256("ai-profile|"+c); for(let i=0;i<1000;i++) h=sha256(h);
+  const e=SIGNS[sha256("id|"+h).slice(0,16)]; if(!e) return null;
+  let k=""; for(let i=0;k.length<e.length;i++) k+=sha256(i+"|"+h);
+  const b=[]; for(let i=0;i<e.length;i+=2) b.push(parseInt(e.substr(i,2),16)^parseInt(k.substr(i,2),16));
+  return new TextDecoder().decode(new Uint8Array(b)).trim();
+}
+const REPO = "https://github.com/billwonghk/ai-profile";
+const creditText = d => `AI 能力画像 v0.7.2 · 由 Bill（@billwonghk）制作 · ${REPO}` + (signFor(d.template_id) ? ` · ${signFor(d.template_id)}` : "");
+const signHTML = d => {
+  const m = (signFor(d.template_id) || "").match(/^(.*?)\s*(https?:\/\/\S+)?$/);
+  const link = u => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(u.replace(/^https:\/\/(www\.)?/, ""))}</a>`;
+  return `<div class="sign">${m[1] ? `<span class="who">${esc(m[1])}</span>` : ""}${m[2] ? link(m[2]) : ""}<span>由 Bill（@billwonghk）制作 · ${link(REPO)}</span></div>`;
 };
 
 function label(item){
@@ -282,6 +319,11 @@ function wireRadars(root){
 
 /* ---------- render ---------- */
 function render(raw, opts = {}){
+  if (signFor(raw.template_id) === null){
+    document.getElementById("report").innerHTML = "";
+    fail("模板编号不对，报告没有生成。通常是提示词没有复制完整，或者被改动过。请回到原帖，重新完整复制整段提示词，再运行一次。");
+    return;
+  }
   CURRENT = raw;
   const d = normalize(raw);
   const items = d.items;
@@ -307,10 +349,10 @@ function render(raw, opts = {}){
   let html = "";
   if (opts.banner) html += `<div class="banner">${opts.banner}</div>`;
   if (months !== null && months < 6) html += `<div class="banner" style="border-color:var(--s-low)"><b>使用时长不足半年：</b>在任何一个 AI 工具上的使用都不到 6 个月，这份评估的参考意义有限。</div>`;
-  html += `<section class="card hero" aria-label="总评">
+  html += `<section class="card hero" aria-label="总评">${signHTML(d)}
     <div class="ring" aria-label="平均分 ${avg?f1(avg):"—"}"><svg viewBox="0 0 180 180"><circle class="track" cx="90" cy="90" r="80" stroke-width="12"/><circle class="val" cx="90" cy="90" r="80" stroke-width="12" stroke-dasharray="${(C*frac).toFixed(1)} ${C.toFixed(1)}"/></svg>
       <div class="center"><span class="big num">${avg?f1(avg):"—"}</span><span class="of">加权平均 / 10</span></div></div>
-    <div><h1>${esc(d.title || "AI 能力画像")}</h1><div class="meta">${meta.map(m=>`<span class="pill">${esc(m)}</span>`).join("")}</div><div class="credit">${CREDIT}${channelHTML(d)}</div>
+    <div><h1>${esc(d.title || "AI 能力画像")}</h1><div class="meta">${meta.map(m=>`<span class="pill">${esc(m)}</span>`).join("")}</div>
       <div class="summary">${summary}</div>
       ${d.influence ? `<div class="disclose"><b>影响评价的因素：</b>${esc(d.influence)}</div>` : ""}
       <div class="legend"><span class="chip c-top">突出 9–10</span><span class="chip c-good">强项 7–8</span><span class="chip c-mid">中等 5–6</span><span class="chip c-low">待补 3–4</span><span class="chip c-bad">明显缺失 1–2</span><span class="chip c-none">证据不足 / 不适用</span></div>
@@ -349,7 +391,7 @@ function render(raw, opts = {}){
     html += `<section class="card"><h2>合并来源</h2><div class="tablewrap" style="margin-top:12px"><table><tr><th>报告</th><th>覆盖范围</th><th>说明</th></tr>${d.merged_from.map(m=>`<tr><td>${esc(m.tool)}</td><td>${esc(m.range||"")}</td><td>${esc(m.note||"")}</td></tr>`).join("")}</table></div></section>`;
   }
   if (Array.isArray(d.limitations) && d.limitations.length) html += `<section class="card"><h2>局限说明</h2><ul class="lim">${d.limitations.map(l=>`<li>${esc(l)}</li>`).join("")}</ul></section>`;
-  html += `<p class="foot">这份评估由 AI 根据自己能看到的使用记录生成，不是标准化心理测评。<br>${CREDIT}${channelHTML(d)}</p>`;
+  html += `<p class="foot">这份评估由 AI 根据自己能看到的使用记录生成，不是标准化心理测评。</p>${signHTML(d)}`;
 
   const root = document.getElementById("report");
   root.innerHTML = html;
@@ -372,7 +414,7 @@ function toMarkdown(raw){
   d.items.forEach(it => L.push(`| ${it.no} | ${it.domain} | ${it.name}${it.weight<1?"（低权重）":""} | ${it.status==="na"?"不适用":(isNum(it.score)?it.score:"证据不足")} | ${cell(it.support)} | ${cell(it.counter)} | ${cell(it.advice)} |`));
   L.push("");
   if (Array.isArray(d.limitations)) { L.push("## 局限说明", ...d.limitations.map(x=>`- ${x}`), ""); }
-  L.push("---", `AI 能力画像 v0.7.1 · 由 Bill（@billwonghk）制作 · https://github.com/billwonghk/ai-profile` + (typeof d.channel_line === "string" && d.channel_line.trim() ? ` · ${d.channel_line.trim().slice(0, 200)}` : ""), "");
+  L.push("---", creditText(d), "");
   L.push("## 数据块", "", "```json", JSON.stringify(raw, null, 1), "```", "");
   return L.join("\n");
 }

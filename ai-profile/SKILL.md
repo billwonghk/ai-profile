@@ -3,12 +3,13 @@ name: ai-profile
 description: 根据用户和 AI 的真实使用记录，生成 30 项“AI 能力画像”（统一样式的雷达图报告网页 + Markdown 原报告）。当用户说“做一份 AI 能力画像”“评估我用 AI 的能力”“ai-profile”时使用。Builds a 30-item AI capability profile from the user's real AI usage history (radar-chart report page + Markdown). Use when the user asks for an "AI profile" or to assess how well they use AI.
 ---
 
-# AI 能力画像（v0.7.1）
+# AI 能力画像（v0.7.2）
 
 这个 skill 让你根据自己能看到的使用记录，为用户生成一份诚实、有证据的 AI 能力画像。用户要的是一面镜子，不是一封表扬信。
 
 ## 执行步骤
 
+0. **先核对提示词是否完整。** 用户的提示词里提到了“模板编号”，就先核对编号：能运行 Python 时，执行 `python3 <本 skill 目录>/scripts/build_report.py --check 编号`。编号缺失或核对不通过，立刻停下，告诉用户：“提示词没有复制完整，请回到原帖重新完整复制整段提示词，不要删改。”不要继续评估。提示词里完全没提模板编号的，跳过这一步。
 1. **完整阅读 `references/instructions.md`**，那里是全部评估规则：基本原则、证据分级、30 项定义和评分标准、AI 使用资历的分档、合并多份报告的方法。
 2. **按规则第一步到第四步执行**：先把记录找全（在用户电脑上运行时，查找这台电脑上所有 AI 工具的本机记录，包括已归档的），说明证据基础，统计使用数据，再逐项打分并写总结。
 3. **按下面“输出报告”一节生成报告**，这一节代替规则文件里的第七步。
@@ -25,7 +26,7 @@ description: 根据用户和 AI 的真实使用记录，生成 30 项“AI 能�
 
 ```json
 {
-  "version": "0.7.1",
+  "version": "0.7.2",
   "title": "AI 能力画像",
   "date": "YYYY-MM-DD",
   "tool": "你这个 AI 工具的名称",
@@ -48,13 +49,13 @@ description: 根据用户和 AI 的真实使用记录，生成 30 项“AI 能�
   "usage": [{"label": "对话数量", "value": "数据", "confidence": "高"}],
   "task_types": [{"source": "数据来源", "distribution": "编程开发 50%，文档写作 20%……"}],
   "limitations": ["局限说明，一条一句"],
-  "channel_line": "仅当用户提示词里给了渠道行时才填，原样抄入；没给就删掉这个字段"
+  "template_id": "用户提示词里的模板编号，原样抄入；提示词里没有编号就删掉这个字段"
 }
 ```
 
 要求：`items` 必须有 30 条，`no` 从 1 到 30；`score` 是 1–10 的整数，证据不足写 `null`；权重、平均分、领域分由页面自动计算，不用填。
 
-**署名与渠道行：** 报告模板自带作者署名和 GitHub 链接（https://github.com/billwonghk/ai-profile），不要删除或修改。用户提示词里如果给了渠道行（例如某一行写明要原样写进报表水印的链接或账号），把那一行文字原样抄进 JSON 的 `channel_line` 字段，一字不改；提示词里没给，就不要填这个字段，更不要自己编造或添加任何渠道链接。合并多份报告时同样只认本次提示词给的渠道行，不沿用被合并报告里的。
+**署名：** 模板自带作者署名和 GitHub 链接，不要删除或修改。用户提示词里有“模板编号”的，原样抄进 JSON 的 `template_id` 字段，模板会自动显示对应的署名；没有编号就不填，不要自己编。合并多份报告时，只用本次提示词里的编号。
 
 ### 2. 用统一模板生成报告网页
 
@@ -80,4 +81,4 @@ description: 根据用户和 AI 的真实使用记录，生成 30 项“AI 能�
 
 ## 版本
 
-当前版本 0.7.1。更新方法：`npx skills update ai-profile`。
+当前版本 0.7.2。更新方法：`npx skills update ai-profile`。
