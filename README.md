@@ -2,7 +2,7 @@
 
 Let the AI you use most build a 30-item capability profile from your real usage history: six domains, radar charts, and evidence plus improvement tips for every item.
 
-Current version: **0.7.3**
+Current version: **0.7.4**
 
 Created by Bill ([@billwonghk](https://github.com/billwonghk)). Free to use; please keep the credit line and the link to this repository in reports and copies: https://github.com/billwonghk/ai-profile
 
@@ -11,7 +11,7 @@ Created by Bill ([@billwonghk](https://github.com/billwonghk)). Free to use; ple
 ## If you are an AI opened with this link
 
 - You can run commands or download files: get this repository, read `ai-profile/SKILL.md`, and follow it. If you can download but not install, just read the files in the `ai-profile` folder directly.
-- You can only read web pages: read [`docs/AI能力画像-评估指令-v0.7.3.md`](docs/AI能力画像-评估指令-v0.7.3.md) in full and follow it.
+- You can only read web pages: read [`docs/AI能力画像-评估指令-v0.7.4.md`](docs/AI能力画像-评估指令-v0.7.4.md) in full and follow it.
 
 ---
 
@@ -62,7 +62,7 @@ For WorkBuddy, or if you'd rather not use the command line.
 
 For AIs that can't install skills, such as DeepSeek, Qwen or ChatGPT on the web.
 
-1. Download [`docs/AI能力画像-评估指令-v0.7.3.md`](docs/AI能力画像-评估指令-v0.7.3.md).
+1. Download [`docs/AI能力画像-评估指令-v0.7.4.md`](docs/AI能力画像-评估指令-v0.7.4.md).
 2. Send the file to your AI as an attachment, together with the start prompt in the "给用户的说明" section at the top of the document.
 3. The AI generates a report page, or a Markdown report if it can't make web pages.
 4. If you get a Markdown report: download [`ai-profile/assets/report.html`](ai-profile/assets/report.html) from this repository, open it in a browser, click "Paste report" (粘贴报告) at the top right, and paste it in.
@@ -92,6 +92,8 @@ The report is written in the language you normally use with your AI, with a tran
 
 ## Changelog
 
+- **0.7.4**: Uses less time and quota: reads exactly 20 sampled conversations, only the conversation text (code and tool output are skipped), and counts everything with scripts. Items and scoring are unchanged.
+
 - **0.7.3**: Reports can be switched between Chinese and English. Every score has a triangle next to it: click to see the evidence. Added spacing between cards.
 
 - **0.7.2**: The credit line moved to the top of the report and the footer. Prompts can carry a template number; if it is missing or altered, the AI stops and asks for the full prompt.
@@ -106,7 +108,7 @@ The report is written in the language you normally use with your AI, with a tran
 
 让你最常用的 AI，根据你和它的真实使用记录，给你做一份 30 项的能力画像：六个领域、雷达图、每项的证据和改进建议。
 
-当前版本：**0.7.3**
+当前版本：**0.7.4**
 
 作者：Bill（[@billwonghk](https://github.com/billwonghk)）。免费使用；报告和转载请保留署名与本仓库链接：https://github.com/billwonghk/ai-profile
 
@@ -115,7 +117,7 @@ The report is written in the language you normally use with your AI, with a tran
 ## 如果你是通过链接打开这里的 AI
 
 - 能运行命令或下载文件：下载本仓库，读 `ai-profile/SKILL.md`，按里面的步骤执行；不用安装，直接读 `ai-profile` 文件夹里的文件就行。
-- 只能读网页：完整阅读 [`docs/AI能力画像-评估指令-v0.7.3.md`](docs/AI能力画像-评估指令-v0.7.3.md)，按里面的步骤执行。
+- 只能读网页：完整阅读 [`docs/AI能力画像-评估指令-v0.7.4.md`](docs/AI能力画像-评估指令-v0.7.4.md)，按里面的步骤执行。
 
 ---
 
@@ -166,7 +168,7 @@ The report is written in the language you normally use with your AI, with a tran
 
 适用于 DeepSeek、千问、ChatGPT 网页版等不能安装 skill 的 AI。
 
-1. 下载 [`docs/AI能力画像-评估指令-v0.7.3.md`](docs/AI能力画像-评估指令-v0.7.3.md)。
+1. 下载 [`docs/AI能力画像-评估指令-v0.7.4.md`](docs/AI能力画像-评估指令-v0.7.4.md)。
 2. 把这个文件作为附件发给你的 AI，同时发送文档开头“给用户的说明”里的那段启动语。
 3. AI 会生成报告网页；生成不了网页的，会输出 Markdown 报告。
 4. 拿到 Markdown 报告时：下载本仓库的 [`ai-profile/assets/report.html`](ai-profile/assets/report.html)，用浏览器打开，点右上角“粘贴报告”，就能看到图文版。
@@ -195,6 +197,8 @@ The report is written in the language you normally use with your AI, with a tran
 - 报告网页本身不联网、不上传。但评估是你在用的那个 AI 做的：它抽读的记录会进入那个 AI 的服务商，按对方的条款处理。把报告分享给别人之前，先检查证据段。
 
 ## 更新记录
+
+- **0.7.4**：更省时间和用量：固定抽读 20 段对话，只读对话文字，跳过代码和工具输出，数量全部用脚本统计。打分项目和标准不变。
 
 - **0.7.3**：报告可以切换中文和英文；分数旁边加了三角，点开看证据；卡片之间加了间距。
 
