@@ -2,7 +2,7 @@
 
 Let the AI you use most build a 30-item capability profile from your real usage history: six domains, radar charts, and evidence plus improvement tips for every item.
 
-Current version: **0.7.6**
+Current version: **0.7.7**
 
 Created by Bill ([@billwonghk](https://github.com/billwonghk)). Free to use; please keep the credit line and the link to this repository in reports and copies: https://github.com/billwonghk/ai-profile
 
@@ -11,7 +11,7 @@ Created by Bill ([@billwonghk](https://github.com/billwonghk)). Free to use; ple
 ## If you are an AI opened with this link
 
 - You can run commands or download files: get this repository, read `ai-profile/SKILL.md`, and follow it. If you can download but not install, just read the files in the `ai-profile` folder directly.
-- You can only read web pages: read [`docs/AI能力画像-评估指令-v0.7.6.md`](docs/AI能力画像-评估指令-v0.7.6.md) in full and follow it.
+- You can only read web pages: read [`docs/AI能力画像-评估指令-v0.7.7.md`](docs/AI能力画像-评估指令-v0.7.7.md) in full and follow it.
 
 ---
 
@@ -29,7 +29,7 @@ For Claude Code, Codex, Gemini CLI, Cursor, Antigravity and other tools that sup
    npx skills add billwonghk/ai-profile
    ```
 3. Open your AI tool and say: "Build my AI profile".
-4. When it finishes, open the generated `ai-profile.html` to view the report.
+4. When it finishes, open the generated web page (named like `ai-profile-20261225-v01.html`) to view the report.
 
 To update later: `npx skills update ai-profile`
 
@@ -49,7 +49,7 @@ For WorkBuddy, or if you'd rather not use the command line.
    | Gemini CLI | `~/.gemini/skills/` |
 
 3. Restart the tool. If ai-profile appears in the skill list, it's installed.
-4. Say "Build my AI profile", then open the generated `ai-profile.html`.
+4. Say "Build my AI profile", then open the generated web page (named like `ai-profile-20261225-v01.html`).
 
 ### Option 3: Claude on the web and in the apps
 
@@ -62,7 +62,7 @@ For WorkBuddy, or if you'd rather not use the command line.
 
 For AIs that can't install skills, such as DeepSeek, Qwen or ChatGPT on the web.
 
-1. Download [`docs/AI能力画像-评估指令-v0.7.6.md`](docs/AI能力画像-评估指令-v0.7.6.md).
+1. Download [`docs/AI能力画像-评估指令-v0.7.7.md`](docs/AI能力画像-评估指令-v0.7.7.md).
 2. Send the file to your AI as an attachment, together with the start prompt in the "给用户的说明" section at the top of the document.
 3. The AI generates a report page, or a Markdown report if it can't make web pages.
 4. If you get a Markdown report: download [`ai-profile/assets/report.html`](ai-profile/assets/report.html) from this repository, open it in a browser, click "Paste report" (粘贴报告) at the top right, and paste it in.
@@ -92,6 +92,8 @@ The report is written in the language you normally use with your AI, with a tran
 
 ## Changelog
 
+- **0.7.7**: Reports show when they were generated and which version made them. File names carry the date and a number for that day (`20261225-v01`, then `v02`), so earlier reports are not overwritten.
+
 - **0.7.6**: Complete and truthful data comes first, saving quota second. Only the code itself is skipped; for every sampled project the AI must read what was asked for and how it turned out, and check results against test and deployment output.
 
 - **0.7.5**: No cap on how many conversations are read. Every tool and every month is sampled, and reading goes on until new conversations stop changing the result. Items short of evidence get a targeted search across all records before being marked "No evidence".
@@ -112,7 +114,7 @@ The report is written in the language you normally use with your AI, with a tran
 
 让你最常用的 AI，根据你和它的真实使用记录，给你做一份 30 项的能力画像：六个领域、雷达图、每项的证据和改进建议。
 
-当前版本：**0.7.6**
+当前版本：**0.7.7**
 
 作者：Bill（[@billwonghk](https://github.com/billwonghk)）。免费使用；报告和转载请保留署名与本仓库链接：https://github.com/billwonghk/ai-profile
 
@@ -121,7 +123,7 @@ The report is written in the language you normally use with your AI, with a tran
 ## 如果你是通过链接打开这里的 AI
 
 - 能运行命令或下载文件：下载本仓库，读 `ai-profile/SKILL.md`，按里面的步骤执行；不用安装，直接读 `ai-profile` 文件夹里的文件就行。
-- 只能读网页：完整阅读 [`docs/AI能力画像-评估指令-v0.7.6.md`](docs/AI能力画像-评估指令-v0.7.6.md)，按里面的步骤执行。
+- 只能读网页：完整阅读 [`docs/AI能力画像-评估指令-v0.7.7.md`](docs/AI能力画像-评估指令-v0.7.7.md)，按里面的步骤执行。
 
 ---
 
@@ -139,7 +141,7 @@ The report is written in the language you normally use with your AI, with a tran
    npx skills add billwonghk/ai-profile
    ```
 3. 打开你的 AI 工具，说一句：“给我做一份 AI 能力画像”。
-4. 等它跑完，打开生成的 `ai-profile.html` 查看报告。
+4. 等它跑完，打开生成的网页（文件名类似 `ai-profile-20261225-v01.html`） 查看报告。
 
 以后更新：`npx skills update ai-profile`
 
@@ -159,7 +161,7 @@ The report is written in the language you normally use with your AI, with a tran
    | Gemini CLI | `~/.gemini/skills/` |
 
 3. 重启工具，在技能列表里能看到 ai-profile 就说明装好了。
-4. 说一句：“给我做一份 AI 能力画像”，然后打开生成的 `ai-profile.html`。
+4. 说一句：“给我做一份 AI 能力画像”，然后打开生成的网页（文件名类似 `ai-profile-20261225-v01.html`）。
 
 ### 方式三：Claude 网页版和 App
 
@@ -172,7 +174,7 @@ The report is written in the language you normally use with your AI, with a tran
 
 适用于 DeepSeek、千问、ChatGPT 网页版等不能安装 skill 的 AI。
 
-1. 下载 [`docs/AI能力画像-评估指令-v0.7.6.md`](docs/AI能力画像-评估指令-v0.7.6.md)。
+1. 下载 [`docs/AI能力画像-评估指令-v0.7.7.md`](docs/AI能力画像-评估指令-v0.7.7.md)。
 2. 把这个文件作为附件发给你的 AI，同时发送文档开头“给用户的说明”里的那段启动语。
 3. AI 会生成报告网页；生成不了网页的，会输出 Markdown 报告。
 4. 拿到 Markdown 报告时：下载本仓库的 [`ai-profile/assets/report.html`](ai-profile/assets/report.html)，用浏览器打开，点右上角“粘贴报告”，就能看到图文版。
@@ -201,6 +203,8 @@ The report is written in the language you normally use with your AI, with a tran
 - 报告网页本身不联网、不上传。但评估是你在用的那个 AI 做的：它抽读的记录会进入那个 AI 的服务商，按对方的条款处理。把报告分享给别人之前，先检查证据段。
 
 ## 更新记录
+
+- **0.7.7**：报告上显示生成时间和版本；文件名带日期和当天的序号（`20261225-v01`，同一天再跑就是 `v02`），以前的报告不会被覆盖。
 
 - **0.7.6**：数据完整、真实优先，节省用量其次。只跳过代码本身；抽到的项目必须看需求和结果，并用测试、部署的输出核对结果。
 

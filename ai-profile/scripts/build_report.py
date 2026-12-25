@@ -2,12 +2,15 @@
 """把 ai-profile.json 填进统一模板，生成 ai-profile.html。
 
 用法：python3 build_report.py ai-profile.json ai-profile.html
+      输出文件名会自动加上日期和当天的序号，例如 ai-profile-20261225-v01.html，
+      同一天再跑就是 v02，不会覆盖以前的报告
       python3 build_report.py --check 模板编号
 """
 import hashlib
 import json
 import re
 import sys
+from datetime import datetime
 from pathlib import Path
 
 PLACEHOLDER = "/*__DATA__*/null"
@@ -50,6 +53,16 @@ def main() -> int:
     if html.count(PLACEHOLDER) != 1:
         print("模板异常：找不到数据占位符。")
         return 1
+
+    now = datetime.now()
+    data["generated_at"] = now.strftime("%Y-%m-%d %H:%M")
+    stem, suffix, n = out_path.stem, out_path.suffix, 1
+    while True:
+        data["report_no"] = f"{now:%Y%m%d}-v{n:02d}"
+        out_path = out_path.with_name(f"{stem}-{data['report_no']}{suffix}")
+        if not out_path.exists():
+            break
+        n += 1
 
     payload = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
     out_path.write_text(html.replace(PLACEHOLDER, payload), encoding="utf-8")

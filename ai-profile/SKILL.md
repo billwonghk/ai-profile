@@ -3,7 +3,7 @@ name: ai-profile
 description: 根据用户和 AI 的真实使用记录，生成 30 项“AI 能力画像”（统一样式的雷达图报告网页 + Markdown 原报告）。当用户说“做一份 AI 能力画像”“评估我用 AI 的能力”“ai-profile”时使用。Builds a 30-item AI capability profile from the user's real AI usage history (radar-chart report page + Markdown). Use when the user asks for an "AI profile" or to assess how well they use AI.
 ---
 
-# AI 能力画像（v0.7.6）
+# AI 能力画像（v0.7.7）
 
 这个 skill 让你根据自己能看到的使用记录，为用户生成一份诚实、有证据的 AI 能力画像。用户要的是一面镜子，不是一封表扬信。
 
@@ -26,7 +26,7 @@ description: 根据用户和 AI 的真实使用记录，生成 30 项“AI 能�
 
 ```json
 {
-  "version": "0.7.6",
+  "version": "0.7.7",
   "title": "AI 能力画像",
   "date": "YYYY-MM-DD",
   "tool": "你这个 AI 工具的名称",
@@ -83,15 +83,17 @@ description: 根据用户和 AI 的真实使用记录，生成 30 项“AI 能�
   python3 <本 skill 目录>/scripts/build_report.py ai-profile.json ai-profile.html
   ```
 
+  脚本会自动写入生成时间，并在文件名里加上日期和当天的序号（例如 `ai-profile-20261225-v01.html`，同一天再跑就是 `v02`），以前的报告不会被覆盖。告诉用户的文件名以脚本打印出来的为准。
+
   脚本会自己套用模板，**不要打开或阅读 `assets/report.html`**，也不要把生成的网页再读一遍；它很长，读了只会浪费用量。
 
-- 不能运行 Python 时：读取 `assets/report.html`，把其中唯一的一处 `/*__DATA__*/null` 替换成上一步的 JSON 原文（不加引号），另存为 `ai-profile.html`。
+- 不能运行 Python 时：读取 `assets/report.html`，把其中唯一的一处 `/*__DATA__*/null` 替换成上一步的 JSON 原文（不加引号）。能查到系统时间时，在 JSON 里加上 `"generated_at": "YYYY-MM-DD HH:MM"`，查不到就不加，不要编造时间。文件另存为 `ai-profile-YYYYMMDD-v01.html`，同名文件已经存在就用 `v02`，依次往后；JSON 里的 `"report_no"` 填同样的 `YYYYMMDD-v01`。
 
 页面右上角自带“导出 Markdown”按钮，可以下载或复制带数据块的 Markdown 原报告。
 
 ### 3. 告诉用户
 
-用三到五句话说明结论，并告诉用户 `ai-profile.html` 和 `ai-profile.json` 保存在哪里，双击网页文件就能在浏览器里打开。
+用三到五句话说明结论，并告诉用户生成的网页文件（带日期和序号的那个文件名）和 `ai-profile.json` 保存在哪里，双击网页文件就能在浏览器里打开。
 
 ### 不能写文件时
 
@@ -99,4 +101,4 @@ description: 根据用户和 AI 的真实使用记录，生成 30 项“AI 能�
 
 ## 版本
 
-当前版本 0.7.6。更新方法：`npx skills update ai-profile`。
+当前版本 0.7.7。更新方法：`npx skills update ai-profile`。
